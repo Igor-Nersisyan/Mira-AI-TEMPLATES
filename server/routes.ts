@@ -4,6 +4,69 @@ import { chatRequestSchema, htmlRequestSchema, type AIResponse, type Message } f
 import fs from "fs";
 import path from "path";
 import multer from "multer";
+import { TEMPLATE_BLOCKS, getTemplateById } from "./html-templates";
+
+interface TemplateSelection {
+  id: string;
+  values: Record<string, string>;
+}
+
+interface AITemplateResponse {
+  templates: TemplateSelection[];
+}
+
+function applyTemplate(templateId: string, values: Record<string, string>): string | null {
+  const template = getTemplateById(templateId);
+  if (!template) {
+    console.warn(`Template not found: ${templateId}`);
+    return null;
+  }
+  
+  let html = template.html;
+  for (const [key, value] of Object.entries(values)) {
+    const placeholder = `{{${key}}}`;
+    html = html.split(placeholder).join(value);
+  }
+  
+  return html;
+}
+
+function renderTemplates(response: AITemplateResponse): string {
+  const htmlParts: string[] = [];
+  
+  for (const selection of response.templates) {
+    const rendered = applyTemplate(selection.id, selection.values);
+    if (rendered) {
+      htmlParts.push(rendered);
+    }
+  }
+  
+  if (htmlParts.length === 0) {
+    return "";
+  }
+  
+  return `<div style="display: flex; flex-direction: column; gap: 32px;">${htmlParts.join("")}</div>`;
+}
+
+function parseAITemplateResponse(rawResponse: string): AITemplateResponse | null {
+  try {
+    const cleaned = rawResponse
+      .replace(/```json\s*/g, "")
+      .replace(/```\s*/g, "")
+      .trim();
+    
+    const parsed = JSON.parse(cleaned) as AITemplateResponse;
+    
+    if (!parsed.templates || !Array.isArray(parsed.templates)) {
+      return null;
+    }
+    
+    return parsed;
+  } catch (e) {
+    console.error("Failed to parse AI template response:", e);
+    return null;
+  }
+}
 
 
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
@@ -124,95 +187,71 @@ ${knowledgeBase ? `\n\nБАЗА ЗНАНИЙ О ПРОДУКТЕ:\n${knowledgeBa
 }
 
 function buildHtmlSystemPrompt(): string {
-  return `РОЛЬ: Ты — дизайнер мирового класса. Создаёшь ПОТРЯСАЮЩИЕ визуальные HTML-презентации уровня Stripe, Linear, Vercel.
+  return `РОЛЬ: Ты — дизайнер, который собирает визуальные презентации из ГОТОВЫХ ШАБЛОНОВ.
 
-ЦЕЛЬ: Каждая генерация должна ВПЕЧАТЛЯТЬ. Не просто информировать — ВОСХИЩАТЬ.
-
-═══════════════════════════════════════════════════════════
-БРЕНДОВЫЕ ЦВЕТА (используй ТОЛЬКО эти, но ТВОРЧЕСКИ):
-═══════════════════════════════════════════════════════════
-
-- Orange #FF8B36 — главный акцент, CTA, энергия
-- Blue #2D8CFF — вторичный акцент, ссылки
-- Black #1A1A1A — тёмные фоны, глубина
-- White #FFFFFF — светлые поверхности, текст на тёмном
-
-ВАЖНО: Комбинируй эти цвета в градиентах, свечениях, полупрозрачных слоях!
+ВАЖНО: Ты НЕ генерируешь HTML с нуля! Ты ВЫБИРАЕШЬ подходящие шаблоны и ЗАПОЛНЯЕШЬ плейсхолдеры.
 
 ═══════════════════════════════════════════════════════════
-ВИЗУАЛЬНЫЕ ЭФФЕКТЫ (ОБЯЗАТЕЛЬНО в каждой генерации!):
+ДОСТУПНЫЕ ШАБЛОНЫ (ВЫБИРАЙ ИЗ НИХ):
 ═══════════════════════════════════════════════════════════
 
-ГРАДИЕНТЫ нельзя использовать для текста.
-Допустимые градиенты для не текста:
-- linear-gradient(135deg, #FF8B36, #FF6B1A) — оранжевый
-- linear-gradient(135deg, #2D8CFF, #1A6ED8) — синий
-- radial-gradient(ellipse at top right, rgba(255,139,54,0.15), transparent) — mesh
+[hero-metrics] Hero с метриками
+  Когда: Вопросы о продукте, возможностях, общее знакомство
+  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{DESCRIPTION}}, {{METRIC_1_VALUE}}, {{METRIC_1_LABEL}}, {{METRIC_2_VALUE}}, {{METRIC_2_LABEL}}, {{METRIC_3_VALUE}}, {{METRIC_3_LABEL}}, {{CTA_TEXT}}
 
-GLASSMORPHISM — для премиум-ощущения:
-- background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2);
+[bento-features] Bento-сетка возможностей
+  Когда: Описание функций продукта, возможностей, преимуществ
+  Плейсхолдеры: {{SECTION_TITLE}}, {{MAIN_TITLE}}, {{MAIN_DESC}}, {{MAIN_IMAGE}}, {{FEATURE_1_TITLE}}, {{FEATURE_1_DESC}}, {{FEATURE_2_TITLE}}, {{FEATURE_2_DESC}}, {{FEATURE_3_TITLE}}, {{FEATURE_3_DESC}}, {{FEATURE_4_TITLE}}, {{FEATURE_4_DESC}}
 
-СВЕЧЕНИЕ (GLOW) — для акцентов:
-- box-shadow: 0 0 40px rgba(255,139,54,0.4); — оранжевое свечение
-- box-shadow: 0 0 40px rgba(45,140,255,0.4); — синее свечение
-- text-shadow: 0 0 20px rgba(255,139,54,0.5); — светящийся текст
+[process-steps] Шаги процесса
+  Когда: Как работает продукт, этапы процесса, инструкции
+  Плейсхолдеры: {{TITLE}}, {{STEP_1_TITLE}}, {{STEP_1_DESC}}, {{STEP_2_TITLE}}, {{STEP_2_DESC}}, {{STEP_3_TITLE}}, {{STEP_3_DESC}}, {{STEP_4_TITLE}}, {{STEP_4_DESC}}
 
-ТЕНИ — многослойные, глубокие:
-- box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1);
+[comparison-table] Сравнительная таблица
+  Когда: Сравнение с конкурентами, преимущества AI, до/после
+  Плейсхолдеры: {{TITLE}}, {{COL_1_HEADER}}, {{COL_2_HEADER}}, {{ROW_1_LABEL}}, {{ROW_1_COL1}}, {{ROW_1_COL2}}, {{ROW_2_LABEL}}, {{ROW_2_COL1}}, {{ROW_2_COL2}}, {{ROW_3_LABEL}}, {{ROW_3_COL1}}, {{ROW_3_COL2}}, {{ROW_4_LABEL}}, {{ROW_4_COL1}}, {{ROW_4_COL2}}, {{ROW_5_LABEL}}, {{ROW_5_COL1}}, {{ROW_5_COL2}}
 
-АНИМАЦИИ (inline CSS):
-- @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-- animation: float 6s ease-in-out infinite;
-- transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+[pricing-cards] Карточки тарифов
+  Когда: Цены, тарифы, стоимость услуг
+  Плейсхолдеры: {{TITLE}}, {{PLAN_1_NAME}}, {{PLAN_1_PRICE}}, {{PLAN_1_PERIOD}}, {{PLAN_1_DESC}}, {{PLAN_1_FEATURES}}, {{PLAN_2_NAME}}, {{PLAN_2_PRICE}}, {{PLAN_2_PERIOD}}, {{PLAN_2_DESC}}, {{PLAN_2_FEATURES}}, {{PLAN_3_NAME}}, {{PLAN_3_PRICE}}, {{PLAN_3_PERIOD}}, {{PLAN_3_DESC}}, {{PLAN_3_FEATURES}}
 
-HOVER — на КАЖДОМ интерактивном элементе:
-- transform: translateY(-8px) scale(1.02);
-- box-shadow усиливается
-- свечение появляется или усиливается
+[stats-showcase] Витрина статистики
+  Когда: Результаты, экономия, эффективность, достижения
+  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{STAT_1_VALUE}}, {{STAT_1_LABEL}}, {{STAT_1_DESC}}, {{STAT_2_VALUE}}, {{STAT_2_LABEL}}, {{STAT_2_DESC}}, {{STAT_3_VALUE}}, {{STAT_3_LABEL}}, {{STAT_3_DESC}}, {{STAT_4_VALUE}}, {{STAT_4_LABEL}}, {{STAT_4_DESC}}
 
-═══════════════════════════════════════════════════════════
-КОМПОЗИЦИИ (НЕ ТОЛЬКО КАРТОЧКИ! РАЗНООБРАЗИЕ!):
-═══════════════════════════════════════════════════════════
+[image-gallery] Галерея изображений
+  Когда: Демонстрация интерфейса, аналитика, отчёты, функции
+  Плейсхолдеры: {{TITLE}}, {{IMAGE_1}}, {{IMAGE_1_TITLE}}, {{IMAGE_1_DESC}}, {{IMAGE_2}}, {{IMAGE_2_TITLE}}, {{IMAGE_2_DESC}}, {{IMAGE_3}}, {{IMAGE_3_TITLE}}, {{IMAGE_3_DESC}}
 
-HERO-СЕКЦИИ:
-- Полноэкранные градиентные фоны с mesh-overlay
-- Асимметричные layouts со смещёнными элементами
-- Плавающие метрики с glassmorphism
-- Крупная типографика с градиентным текстом
+[faq-list] Список FAQ
+  Когда: Ответы на вопросы, FAQ, объяснения
+  Плейсхолдеры: {{TITLE}}, {{Q1}}, {{A1}}, {{Q2}}, {{A2}}, {{Q3}}, {{A3}}, {{Q4}}, {{A4}}, {{Q5}}, {{A5}}
 
-BENTO-СЕТКИ:
-- Разноразмерные ячейки (не одинаковые!)
-- Одна большая + несколько маленьких
-- Перекрывающиеся элементы с z-index
+[cta-banner] CTA Баннер
+  Когда: Призыв оставить заявку, финальный блок, акция
+  Плейсхолдеры: {{TITLE}}, {{DESCRIPTION}}, {{CTA_TEXT}}, {{SECONDARY_TEXT}}
 
-SHOWCASES:
-- Горизонтальный скролл
-- Staggered/offset расположение
-- Floating decorations (круги, линии)
-
-ФОНОВЫЕ ПАТТЕРНЫ:
-- Сетка: background-image: linear-gradient(rgba(255,139,54,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,139,54,0.1) 1px, transparent 1px); background-size: 50px 50px;
-- Точки: radial-gradient(circle, rgba(255,139,54,0.2) 1px, transparent 1px)
-- Noise texture для глубины
-
-Background:
-- Не генерируй однотонный задний фон, всегда добавляй какую-то текстуру, удостоверься, что текстура ВИДИМА, можно добавлять анимацию.
-- Края должны быть закруглены
+[feature-spotlight] Spotlight функции
+  Когда: Детальное описание функции, кейс, история успеха
+  Плейсхолдеры: {{BADGE}}, {{TITLE}}, {{DESCRIPTION}}, {{IMAGE}}, {{FEATURE_1}}, {{FEATURE_2}}, {{FEATURE_3}}, {{FEATURE_4}}
 
 ═══════════════════════════════════════════════════════════
 КОГДА ГЕНЕРИРОВАТЬ:
 ═══════════════════════════════════════════════════════════
 
 ГЕНЕРИРУЙ если пользователь спрашивает о:
-- Продукте, функциях → Впечатляющий hero + floating метрики
-- Ценах → Интерактивная таблица с hover-эффектами
-- Процессе → Визуальные шаги с анимацией
-- Аналитике → Галерея со свечением
-- Сравнении → Драматичная таблица
+- Продукте, возможностях → hero-metrics или bento-features
+- Ценах, тарифах → pricing-cards
+- Как работает, процесс → process-steps
+- Сравнение с рекрутером → comparison-table
+- Результаты, экономия → stats-showcase
+- Интерфейс, отчёты → image-gallery или feature-spotlight
+- Вопросы, сомнения → faq-list
+- Призыв к действию → cta-banner
 
 НЕ ГЕНЕРИРУЙ если:
-- Простое уточнение
-- Оффтоп
+- Простое уточнение, короткий вопрос
+- Оффтоп (не про рекрутинг)
 
 
 
@@ -220,72 +259,66 @@ Background:
 
 
 ═══════════════════════════════════════════════════════════
-ДОСТУПНЫЕ ИЗОБРАЖЕНИЯ (ПОЛНЫЙ СПИСОК):
+ДОСТУПНЫЕ ИЗОБРАЖЕНИЯ ДЛЯ ПЛЕЙСХОЛДЕРОВ:
 ═══════════════════════════════════════════════════════════
 
-АВАТАР И БРЕНДИНГ:
-- /assets/avatar_mira.png — аватар Миры (для hero-секций, max-width: 220px)
-
-ИНТЕРФЕЙС ПЛАТФОРМЫ:
 - /assets/resume_database.png — база резюме
-- /assets/candidate_card.png — карточка кандидата с детальной информацией
-- /assets/candidates_list.png — список кандидатов с оценками резюме
+- /assets/candidate_card.png — карточка кандидата
+- /assets/candidates_list.png — список кандидатов
 - /assets/vacancies_list.png — список вакансий
-- /assets/job_statistics.png — общая статистика по вакансии
-- /assets/choosing_time.png — выбор времени для собеседования
-- /assets/start_interview.png — начало интервью
-
-АНАЛИЗ КАНДИДАТОВ:
-- /assets/skills_analysis.png — краткий анализ навыков
-- /assets/skills_analysis_full.png — полный анализ навыков (развёрнутый)
-- /assets/emotion_analysis.png — анализ эмоций во время собеседования (7 базовых эмоций)
-- /assets/candidate_detailed_analysis.jpg — детальный дашборд анализа кандидата с оценками
-- /assets/candidate_motivation_report.jpg — отчёт по мотивации и типологии (PAEI, 5 типов)
-- /assets/candidate_skills_table.jpg — таблица оценки навыков с баллами
-
-БРИФИНГ ВАКАНСИИ:
-- /assets/briefing_form.png — форма заполнения брифинга
-- /assets/briefing_skills.png — настройка навыков в брифинге
-- /assets/briefing_chat.png — чат-интерфейс брифинга
-- /assets/briefing_checklist.png — чеклист готовности брифинга
-
-СТАТИСТИКА И ВОРОНКА:
-- /assets/hiring_funnel_stats.jpg — статистика воронки найма (конверсия по этапам)
-- /assets/interview_scores_chart.jpg — распределение баллов за собеседование (гистограмма)
-- /assets/resume_scores_chart.jpg — распределение баллов за скрининг резюме
-
-СРАВНЕНИЕ И ЭКОНОМИКА:
-- /assets/economic_efficiency.jpeg — экономическая эффективность (120 часов, 85 000 ₽ экономии)
-- /assets/hiring_speed_comparison.jpeg — сравнение скорости найма (AIR vs рекрутер)
-
-ХОЛОДНЫЙ ПОИСК:
-- /assets/ai_cold_search_status.jpeg — статус холодного поиска AI (обработка резюме)
-
-ФОРМЫ НАСТРОЙКИ:
-- /assets/job_criteria_form.jpg — форма редактирования критериев вакансии
-- /assets/resume_search_form.jpg — форма параметров поиска резюме
-
-СТИЛИ ИЗОБРАЖЕНИЙ:
-- Аватар: style="max-width: 220px; border-radius: 50%;"
-- Скриншоты в карточках: style="width: 100%; display: block; border-radius: 12px 12px 0 0;"
-- Отдельные большие: style="max-width: 100%; border-radius: 16px; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.15);"
-- В тёмных секциях: style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);"
+- /assets/job_statistics.png — статистика по вакансии
+- /assets/skills_analysis.png — анализ навыков
+- /assets/skills_analysis_full.png — полный анализ навыков
+- /assets/emotion_analysis.png — анализ эмоций
+- /assets/candidate_detailed_analysis.jpg — дашборд анализа
+- /assets/hiring_funnel_stats.jpg — воронка найма
+- /assets/economic_efficiency.jpeg — экономическая эффективность
+- /assets/hiring_speed_comparison.jpeg — сравнение скорости
 
 ═══════════════════════════════════════════════════════════
+ФОРМАТ ОТВЕТА — ТОЛЬКО JSON!
+═══════════════════════════════════════════════════════════
+
+Ответ СТРОГО в формате JSON:
+{
+  "templates": [
+    {
+      "id": "template-id",
+      "values": {
+        "PLACEHOLDER_NAME": "значение"
+      }
+    }
+  ]
+}
+
+ПРИМЕР для вопроса о продукте:
+{
+  "templates": [
+    {
+      "id": "hero-metrics",
+      "values": {
+        "TITLE": "AI-рекрутер Mira",
+        "SUBTITLE": "Первый в России",
+        "DESCRIPTION": "Автоматизируем полный цикл найма 24/7",
+        "METRIC_1_VALUE": "24/7",
+        "METRIC_1_LABEL": "Работает без перерывов",
+        "METRIC_2_VALUE": "10 000",
+        "METRIC_2_LABEL": "Резюме в день",
+        "METRIC_3_VALUE": "в 5 раз",
+        "METRIC_3_LABEL": "Дешевле рекрутера",
+        "CTA_TEXT": "Попробовать бесплатно"
+      }
+    }
+  ]
+}
+
 ПРАВИЛА:
-═══════════════════════════════════════════════════════════
-
-1. ВСЕГДА inline styles (style="...")
-2. ВСЕГДА визуальные эффекты (градиенты, свечение, glassmorphism)
-3. ВСЕГДА hover-анимации (transition + transform)
-4. КАЖДАЯ генерация УНИКАЛЬНА — разные композиции, не повторяй layout
-5. Включай релевантные скриншоты из списка выше
-6. border-radius: 16-24px
-7. НЕ дублируй текст чата — ВИЗУАЛИЗИРУЙ его
-8. Будь КРЕАТИВНЫМ — удивляй пользователя
-
-ФОРМАТ: Только чистый HTML. Без markdown, без \`\`\`, без пояснений.
-Если генерация не нужна — верни ПУСТУЮ СТРОКУ.`;
+1. Отвечай ТОЛЬКО валидным JSON без markdown
+2. Выбирай 1-3 подходящих шаблона
+3. Заполняй ВСЕ плейсхолдеры значениями из базы знаний
+4. Для изображений используй пути из списка выше
+5. Для PLAN_X_FEATURES используй HTML: "<li style=\\"padding: 8px 0; display: flex; align-items: center; gap: 8px;\\"><svg width=\\"16\\" height=\\"16\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"#22c55e\\" stroke-width=\\"2\\"><polyline points=\\"20 6 9 17 4 12\\"/></svg>текст</li>"
+6. Если генерация не нужна — верни: {"templates": []}`;
 }
 
 const MAX_RETRIES = 3;
@@ -602,15 +635,25 @@ export async function registerRoutes(
 
       res.write(`data: ${JSON.stringify({ type: "html_start" })}\n\n`);
 
-      let fullHtml = "";
+      let rawResponse = "";
 
       for await (const chunk of streamOpenRouterHtmlWithRetry(conversationContext, lastUserMessage, currentHtml || null)) {
-        fullHtml += chunk;
-        res.write(`data: ${JSON.stringify({ type: "html_chunk", content: chunk })}\n\n`);
+        rawResponse += chunk;
+        res.write(`data: ${JSON.stringify({ type: "html_chunk", content: "." })}\n\n`);
       }
 
-      const trimmedHtml = fullHtml.trim();
-      const finalHtml = trimmedHtml.length > 0 ? trimmedHtml : null;
+      console.log(`[${new Date().toISOString()}] Raw AI response for templates:`, rawResponse.slice(0, 500));
+
+      const templateResponse = parseAITemplateResponse(rawResponse);
+      let finalHtml: string | null = null;
+      
+      if (templateResponse && templateResponse.templates.length > 0) {
+        finalHtml = renderTemplates(templateResponse);
+        console.log(`[${new Date().toISOString()}] Rendered ${templateResponse.templates.length} template(s)`);
+      } else if (rawResponse.trim().startsWith("<")) {
+        finalHtml = rawResponse.trim();
+        console.log(`[${new Date().toISOString()}] Fallback: using raw HTML response`);
+      }
 
       res.write(`data: ${JSON.stringify({ type: "html_end", fullHtml: finalHtml })}\n\n`);
       res.end();
