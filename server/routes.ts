@@ -15,6 +15,18 @@ interface AITemplateResponse {
   templates: TemplateSelection[];
 }
 
+const DEFAULT_IMAGES: Record<string, string> = {
+  "IMAGE": "/assets/candidate_detailed_analysis.jpg",
+  "MAIN_IMAGE": "/assets/candidates_list.png",
+  "STEP_1_IMAGE": "/assets/resume_database.png",
+  "STEP_2_IMAGE": "/assets/skills_analysis.png",
+  "STEP_3_IMAGE": "/assets/candidate_card.png",
+  "STEP_4_IMAGE": "/assets/job_statistics.png",
+  "IMAGE_1": "/assets/candidates_list.png",
+  "IMAGE_2": "/assets/skills_analysis_full.png",
+  "IMAGE_3": "/assets/emotion_analysis.png",
+};
+
 function applyTemplate(templateId: string, values: Record<string, string>): string | null {
   const template = getTemplateById(templateId);
   if (!template) {
@@ -23,9 +35,17 @@ function applyTemplate(templateId: string, values: Record<string, string>): stri
   }
   
   let html = template.html;
+  
   for (const [key, value] of Object.entries(values)) {
     const placeholder = `{{${key}}}`;
     html = html.split(placeholder).join(value);
+  }
+  
+  for (const [key, defaultValue] of Object.entries(DEFAULT_IMAGES)) {
+    const placeholder = `{{${key}}}`;
+    if (html.includes(placeholder)) {
+      html = html.split(placeholder).join(defaultValue);
+    }
   }
   
   return html;
@@ -195,17 +215,17 @@ function buildHtmlSystemPrompt(): string {
 ДОСТУПНЫЕ ШАБЛОНЫ (ВЫБИРАЙ ИЗ НИХ):
 ═══════════════════════════════════════════════════════════
 
-[hero-metrics] Hero с метриками
+[hero-metrics] Hero с метриками и фото
   Когда: Вопросы о продукте, возможностях, общее знакомство
-  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{DESCRIPTION}}, {{METRIC_1_VALUE}}, {{METRIC_1_LABEL}}, {{METRIC_2_VALUE}}, {{METRIC_2_LABEL}}, {{METRIC_3_VALUE}}, {{METRIC_3_LABEL}}, {{CTA_TEXT}}
+  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{DESCRIPTION}}, {{IMAGE}}, {{METRIC_1_VALUE}}, {{METRIC_1_LABEL}}, {{METRIC_2_VALUE}}, {{METRIC_2_LABEL}}, {{METRIC_3_VALUE}}, {{METRIC_3_LABEL}}, {{CTA_TEXT}}
 
-[bento-features] Bento-сетка возможностей
+[bento-features] Bento-сетка с фото
   Когда: Описание функций продукта, возможностей, преимуществ
   Плейсхолдеры: {{SECTION_TITLE}}, {{MAIN_TITLE}}, {{MAIN_DESC}}, {{MAIN_IMAGE}}, {{FEATURE_1_TITLE}}, {{FEATURE_1_DESC}}, {{FEATURE_2_TITLE}}, {{FEATURE_2_DESC}}, {{FEATURE_3_TITLE}}, {{FEATURE_3_DESC}}, {{FEATURE_4_TITLE}}, {{FEATURE_4_DESC}}
 
-[process-steps] Шаги процесса
+[process-steps] Шаги процесса с фото
   Когда: Как работает продукт, этапы процесса, инструкции
-  Плейсхолдеры: {{TITLE}}, {{STEP_1_TITLE}}, {{STEP_1_DESC}}, {{STEP_2_TITLE}}, {{STEP_2_DESC}}, {{STEP_3_TITLE}}, {{STEP_3_DESC}}, {{STEP_4_TITLE}}, {{STEP_4_DESC}}
+  Плейсхолдеры: {{TITLE}}, {{STEP_1_IMAGE}}, {{STEP_1_TITLE}}, {{STEP_1_DESC}}, {{STEP_2_IMAGE}}, {{STEP_2_TITLE}}, {{STEP_2_DESC}}, {{STEP_3_IMAGE}}, {{STEP_3_TITLE}}, {{STEP_3_DESC}}, {{STEP_4_IMAGE}}, {{STEP_4_TITLE}}, {{STEP_4_DESC}}
 
 [comparison-table] Сравнительная таблица
   Когда: Сравнение с конкурентами, преимущества AI, до/после
@@ -215,9 +235,9 @@ function buildHtmlSystemPrompt(): string {
   Когда: Цены, тарифы, стоимость услуг
   Плейсхолдеры: {{TITLE}}, {{PLAN_1_NAME}}, {{PLAN_1_PRICE}}, {{PLAN_1_PERIOD}}, {{PLAN_1_DESC}}, {{PLAN_1_FEATURES}}, {{PLAN_2_NAME}}, {{PLAN_2_PRICE}}, {{PLAN_2_PERIOD}}, {{PLAN_2_DESC}}, {{PLAN_2_FEATURES}}, {{PLAN_3_NAME}}, {{PLAN_3_PRICE}}, {{PLAN_3_PERIOD}}, {{PLAN_3_DESC}}, {{PLAN_3_FEATURES}}
 
-[stats-showcase] Витрина статистики
+[stats-showcase] Витрина статистики с фото
   Когда: Результаты, экономия, эффективность, достижения
-  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{STAT_1_VALUE}}, {{STAT_1_LABEL}}, {{STAT_1_DESC}}, {{STAT_2_VALUE}}, {{STAT_2_LABEL}}, {{STAT_2_DESC}}, {{STAT_3_VALUE}}, {{STAT_3_LABEL}}, {{STAT_3_DESC}}, {{STAT_4_VALUE}}, {{STAT_4_LABEL}}, {{STAT_4_DESC}}
+  Плейсхолдеры: {{TITLE}}, {{SUBTITLE}}, {{IMAGE}}, {{STAT_1_VALUE}}, {{STAT_1_LABEL}}, {{STAT_2_VALUE}}, {{STAT_2_LABEL}}, {{STAT_3_VALUE}}, {{STAT_3_LABEL}}, {{STAT_4_VALUE}}, {{STAT_4_LABEL}}
 
 [image-gallery] Галерея изображений
   Когда: Демонстрация интерфейса, аналитика, отчёты, функции
@@ -227,9 +247,9 @@ function buildHtmlSystemPrompt(): string {
   Когда: Ответы на вопросы, FAQ, объяснения
   Плейсхолдеры: {{TITLE}}, {{Q1}}, {{A1}}, {{Q2}}, {{A2}}, {{Q3}}, {{A3}}, {{Q4}}, {{A4}}, {{Q5}}, {{A5}}
 
-[cta-banner] CTA Баннер
+[cta-banner] CTA Баннер с фото
   Когда: Призыв оставить заявку, финальный блок, акция
-  Плейсхолдеры: {{TITLE}}, {{DESCRIPTION}}, {{CTA_TEXT}}, {{SECONDARY_TEXT}}
+  Плейсхолдеры: {{TITLE}}, {{DESCRIPTION}}, {{IMAGE}}, {{CTA_TEXT}}, {{SECONDARY_TEXT}}
 
 [feature-spotlight] Spotlight функции
   Когда: Детальное описание функции, кейс, история успеха
