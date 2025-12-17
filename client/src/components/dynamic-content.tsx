@@ -319,6 +319,8 @@ export function DynamicContent({
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const lastHtmlRef = useRef<string>("");
   const animatedBlocksRef = useRef<Set<string>>(new Set());
+  const pendingAnimationsRef = useRef<Map<string, HTMLElement>>(new Map());
+  const sessionIdRef = useRef<number>(0);
   
   const hasFinalHtml = html && html.trim().length > 0;
   const showDefault = !hasFinalHtml && !isStreaming && !streamingHtml;
@@ -326,10 +328,16 @@ export function DynamicContent({
   
   useEffect(() => {
     if (isStreaming && !prevStreamingRef.current) {
+      sessionIdRef.current += 1;
       animatedBlocksRef.current.clear();
+      pendingAnimationsRef.current.clear();
+      lastHtmlRef.current = "";
+      if (contentRef.current) {
+        contentRef.current.innerHTML = "";
+      }
     }
     prevStreamingRef.current = isStreaming;
-  }, [isStreaming]);
+  }, [isStreaming, contentRef]);
   
   useEffect(() => {
     if (!contentRef.current) return;
@@ -339,6 +347,7 @@ export function DynamicContent({
     if (currentHtml && currentHtml !== lastHtmlRef.current) {
       const wrapper = document.createElement('div');
       wrapper.innerHTML = currentHtml;
+      const currentSession = sessionIdRef.current;
       
       morphdom(contentRef.current, wrapper, {
         childrenOnly: true,
@@ -350,19 +359,25 @@ export function DynamicContent({
         },
         onNodeAdded: (node) => {
           if (node instanceof HTMLElement && node.dataset.blockIndex) {
-            const blockId = node.dataset.blockIndex;
+            const blockId = `${currentSession}-${node.dataset.blockIndex}`;
             if (!animatedBlocksRef.current.has(blockId)) {
               node.style.opacity = '0';
               node.style.transform = 'translateY(30px)';
+              pendingAnimationsRef.current.set(blockId, node);
               
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  node.style.transition = 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
-                  node.style.opacity = '1';
-                  node.style.transform = 'translateY(0)';
+              setTimeout(() => {
+                if (sessionIdRef.current !== currentSession) return;
+                if (!pendingAnimationsRef.current.has(blockId)) return;
+                
+                const el = pendingAnimationsRef.current.get(blockId);
+                if (el && el.isConnected) {
+                  el.style.transition = 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+                  el.style.opacity = '1';
+                  el.style.transform = 'translateY(0)';
                   animatedBlocksRef.current.add(blockId);
-                });
-              });
+                  pendingAnimationsRef.current.delete(blockId);
+                }
+              }, 1000);
             }
           }
           return node;
