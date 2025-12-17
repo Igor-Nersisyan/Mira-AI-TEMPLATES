@@ -724,7 +724,10 @@ export async function registerRoutes(
                 const wrapperHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;
                 
                 res.write(`data: ${JSON.stringify({ type: "html_block", html: wrapperHtml })}\n\n`);
-                console.log(`[${new Date().toISOString()}] Emitted template block: ${templateObj.id}`);
+                if (typeof (res as any).flush === 'function') {
+                  (res as any).flush();
+                }
+                console.log(`[${new Date().toISOString()}] Emitted template block: ${templateObj.id} (${allRenderedBlocks.length} total)`);
               }
             } catch {
               // Template JSON incomplete or invalid, skip
@@ -735,11 +738,18 @@ export async function registerRoutes(
         }
       };
 
+      let chunkCount = 0;
       for await (const chunk of streamOpenRouterHtmlWithRetry(conversationContext, lastUserMessage, currentHtml || null)) {
         rawResponse += chunk;
+        chunkCount++;
+        
+        if (chunkCount % 10 === 0) {
+          console.log(`[${new Date().toISOString()}] Received ${chunkCount} chunks, raw length: ${rawResponse.length}`);
+        }
         
         tryExtractAndEmitTemplates();
       }
+      console.log(`[${new Date().toISOString()}] Total chunks received: ${chunkCount}, final length: ${rawResponse.length}`);
 
       console.log(`[${new Date().toISOString()}] Raw AI response for templates:`, rawResponse.slice(0, 500));
 
