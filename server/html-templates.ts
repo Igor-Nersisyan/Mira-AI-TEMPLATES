@@ -23,8 +23,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   <div style="position: absolute; inset: 0; background: 
     radial-gradient(ellipse 80% 50% at 20% 40%, rgba(255, 139, 54, 0.25) 0%, transparent 50%),
     radial-gradient(ellipse 60% 80% at 80% 60%, rgba(45, 140, 255, 0.2) 0%, transparent 50%),
-    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(255, 139, 54, 0.15) 0%, transparent 50%);
-    animation: meshMove 20s ease-in-out infinite alternate;"></div>
+    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(255, 139, 54, 0.15) 0%, transparent 50%);"></div>
   
   <!-- Noise texture overlay -->
   <div style="position: absolute; inset: 0; opacity: 0.4; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E'); mix-blend-mode: overlay;"></div>
@@ -39,7 +38,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   <div style="position: relative; z-index: 10; max-width: 900px; margin: 0 auto; text-align: center;">
     
     <!-- Animated badge -->
-    <div style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; margin-bottom: 32px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.2), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.3); backdrop-filter: blur(10px); box-shadow: 0 0 40px rgba(255, 139, 54, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+    <div class="lux-badge" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; margin-bottom: 32px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.2), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.3); backdrop-filter: blur(10px); box-shadow: 0 0 40px rgba(255, 139, 54, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
       <div style="width: 8px; height: 8px; border-radius: 50%; background: #FF8B36; box-shadow: 0 0 12px #FF8B36; animation: pulse 2s ease-in-out infinite;"></div>
       <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: #FF8B36;">{{SUBTITLE}}</span>
     </div>
@@ -51,8 +50,8 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <p style="font-size: 20px; margin-bottom: 48px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.7; color: rgba(255, 255, 255, 0.7); font-weight: 400;">{{DESCRIPTION}}</p>
     
     <!-- Premium CTA button -->
-    <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-       style="display: inline-flex; align-items: center; gap: 14px; padding: 22px 44px; border-radius: 18px; font-weight: 700; font-size: 17px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 50%, #FF8B36 100%); background-size: 200% 200%; color: #FFFFFF; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.5), 0 4px 15px rgba(255, 139, 54, 0.4), 0 20px 40px -10px rgba(255, 139, 54, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); animation: shimmerBtn 3s ease-in-out infinite;">
+    <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-btn-primary"
+       style="display: inline-flex; align-items: center; gap: 14px; padding: 22px 44px; border-radius: 18px; font-weight: 700; font-size: 17px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 50%, #FF8B36 100%); background-size: 200% 200%; color: #FFFFFF; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.5), 0 4px 15px rgba(255, 139, 54, 0.4), 0 20px 40px -10px rgba(255, 139, 54, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
       {{CTA_TEXT}}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -60,19 +59,19 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <!-- Floating metrics cards -->
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 72px;">
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transition: all 0.4s ease;">
+      <div class="lux-metric" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
         <div style="font-size: 44px; font-weight: 800; margin-bottom: 10px; color: #FF8B36; text-shadow: 0 0 40px rgba(255, 139, 54, 0.6), 0 0 80px rgba(255, 139, 54, 0.3);">{{METRIC_1_VALUE}}</div>
         <div style="font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.8); letter-spacing: 0.3px;">{{METRIC_1_LABEL}}</div>
       </div>
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-12px);">
+      <div class="lux-metric lux-metric-blue" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-12px);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
         <div style="font-size: 44px; font-weight: 800; margin-bottom: 10px; color: #2D8CFF; text-shadow: 0 0 40px rgba(45, 140, 255, 0.6), 0 0 80px rgba(45, 140, 255, 0.3);">{{METRIC_2_VALUE}}</div>
         <div style="font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.8); letter-spacing: 0.3px;">{{METRIC_2_LABEL}}</div>
       </div>
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+      <div class="lux-metric" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 36px 28px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
         <div style="font-size: 44px; font-weight: 800; margin-bottom: 10px; color: #FF8B36; text-shadow: 0 0 40px rgba(255, 139, 54, 0.6), 0 0 80px rgba(255, 139, 54, 0.3);">{{METRIC_3_VALUE}}</div>
         <div style="font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.8); letter-spacing: 0.3px;">{{METRIC_3_LABEL}}</div>
@@ -83,8 +82,6 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   <style>
     @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.2); } }
-    @keyframes shimmerBtn { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    @keyframes meshMove { 0% { opacity: 1; } 100% { opacity: 0.8; transform: scale(1.1); } }
   </style>
 </div>`
   },
@@ -111,7 +108,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     
     <!-- Section header -->
     <div style="text-align: center; margin-bottom: 48px;">
-      <div style="display: inline-flex; padding: 12px 24px; margin-bottom: 20px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.15), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.2); backdrop-filter: blur(8px);">
+      <div class="lux-badge" style="display: inline-flex; padding: 12px 24px; margin-bottom: 20px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.15), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.2); backdrop-filter: blur(8px);">
         <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #FF8B36;">{{SECTION_TITLE}}</span>
       </div>
     </div>
@@ -120,17 +117,17 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <div style="display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(2, auto); gap: 24px;">
       
       <!-- Large feature card -->
-      <div style="grid-column: span 7; grid-row: span 2; position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.8)); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 44px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 20px 40px -20px rgba(0, 0, 0, 0.08); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div class="lux-card" style="grid-column: span 7; grid-row: span 2; position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.8)); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 44px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 20px 40px -20px rgba(0, 0, 0, 0.08);">
         <div style="position: absolute; top: -80px; right: -80px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255, 139, 54, 0.12), transparent 70%);"></div>
         <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 139, 54, 0.3), transparent);"></div>
         
-        <div style="width: 64px; height: 64px; margin-bottom: 28px; border-radius: 20px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -5px rgba(255, 139, 54, 0.4);">
+        <div class="lux-icon" style="width: 64px; height: 64px; margin-bottom: 28px; border-radius: 20px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -5px rgba(255, 139, 54, 0.4);">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
         <h3 style="font-size: 28px; font-weight: 800; margin-bottom: 16px; color: #0f172a; letter-spacing: -0.02em;">{{MAIN_TITLE}}</h3>
         <p style="font-size: 17px; line-height: 1.8; color: #64748b; max-width: 420px;">{{MAIN_DESC}}</p>
         
-        <div style="display: flex; align-items: center; gap: 12px; margin-top: 32px;">
+        <div class="lux-link" style="display: flex; align-items: center; gap: 12px; margin-top: 32px;">
           <span style="font-size: 15px; font-weight: 700; color: #FF8B36;">Подробнее</span>
           <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(255, 139, 54, 0.1); display: flex; align-items: center; justify-content: center;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8B36" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -139,12 +136,12 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       </div>
       
       <!-- Dark accent card -->
-      <div style="grid-column: span 5; position: relative; background: linear-gradient(145deg, #1a1a2e, #0f0f1a); border-radius: 28px; padding: 36px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+      <div class="lux-card-dark" style="grid-column: span 5; position: relative; background: linear-gradient(145deg, #1a1a2e, #0f0f1a); border-radius: 28px; padding: 36px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
         <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255, 139, 54, 0.2), transparent 70%);"></div>
         <div style="position: absolute; inset: 0; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E'); opacity: 0.3; mix-blend-mode: overlay;"></div>
         
         <div style="position: relative; z-index: 5;">
-          <div style="width: 52px; height: 52px; margin-bottom: 24px; border-radius: 16px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(255, 139, 54, 0.5);">
+          <div class="lux-icon" style="width: 52px; height: 52px; margin-bottom: 24px; border-radius: 16px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(255, 139, 54, 0.5);">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #FFFFFF;">{{FEATURE_1_TITLE}}</h4>
@@ -153,9 +150,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       </div>
       
       <!-- Blue accent card -->
-      <div style="grid-column: span 5; position: relative; background: linear-gradient(145deg, rgba(45, 140, 255, 0.12), rgba(45, 140, 255, 0.04)); border: 1px solid rgba(45, 140, 255, 0.2); border-radius: 28px; padding: 36px; overflow: hidden; backdrop-filter: blur(10px);">
+      <div class="lux-card" style="grid-column: span 5; position: relative; background: linear-gradient(145deg, rgba(45, 140, 255, 0.12), rgba(45, 140, 255, 0.04)); border: 1px solid rgba(45, 140, 255, 0.2); border-radius: 28px; padding: 36px; overflow: hidden; backdrop-filter: blur(10px);">
         <div style="position: relative; z-index: 5;">
-          <div style="width: 52px; height: 52px; margin-bottom: 24px; border-radius: 16px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px -5px rgba(45, 140, 255, 0.4);">
+          <div class="lux-icon lux-icon-blue" style="width: 52px; height: 52px; margin-bottom: 24px; border-radius: 16px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px -5px rgba(45, 140, 255, 0.4);">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #0f172a;">{{FEATURE_2_TITLE}}</h4>
@@ -164,16 +161,16 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       </div>
       
       <!-- Small cards row -->
-      <div style="grid-column: span 6; position: relative; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 24px; padding: 32px; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
-        <div style="width: 48px; height: 48px; margin-bottom: 20px; border-radius: 14px; background: rgba(255, 139, 54, 0.1); display: flex; align-items: center; justify-content: center;">
+      <div class="lux-card" style="grid-column: span 6; position: relative; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 24px; padding: 32px; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
+        <div class="lux-icon" style="width: 48px; height: 48px; margin-bottom: 20px; border-radius: 14px; background: rgba(255, 139, 54, 0.1); display: flex; align-items: center; justify-content: center;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8B36" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
         <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{FEATURE_3_TITLE}}</h4>
         <p style="font-size: 14px; line-height: 1.7; color: #64748b;">{{FEATURE_3_DESC}}</p>
       </div>
       
-      <div style="grid-column: span 6; position: relative; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 24px; padding: 32px; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
-        <div style="width: 48px; height: 48px; margin-bottom: 20px; border-radius: 14px; background: rgba(45, 140, 255, 0.1); display: flex; align-items: center; justify-content: center;">
+      <div class="lux-card" style="grid-column: span 6; position: relative; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 24px; padding: 32px; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
+        <div class="lux-icon lux-icon-blue" style="width: 48px; height: 48px; margin-bottom: 20px; border-radius: 14px; background: rgba(45, 140, 255, 0.1); display: flex; align-items: center; justify-content: center;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D8CFF" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{FEATURE_4_TITLE}}</h4>
@@ -213,7 +210,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       
       <!-- Step 1 -->
       <div style="position: relative; z-index: 10; text-align: center; padding: 0 20px;">
-        <div style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(255, 139, 54, 0.15), 0 20px 40px -10px rgba(255, 139, 54, 0.4); position: relative;">
+        <div class="lux-step" style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(255, 139, 54, 0.15), 0 20px 40px -10px rgba(255, 139, 54, 0.4); position: relative;">
           <div style="position: absolute; inset: -2px; border-radius: 30px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), transparent); pointer-events: none;"></div>
           <span style="font-size: 42px; font-weight: 800; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">1</span>
         </div>
@@ -223,7 +220,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       
       <!-- Step 2 -->
       <div style="position: relative; z-index: 10; text-align: center; padding: 0 20px;">
-        <div style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(45, 140, 255, 0.15), 0 20px 40px -10px rgba(45, 140, 255, 0.4); position: relative;">
+        <div class="lux-step lux-step-blue" style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(45, 140, 255, 0.15), 0 20px 40px -10px rgba(45, 140, 255, 0.4); position: relative;">
           <div style="position: absolute; inset: -2px; border-radius: 30px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), transparent); pointer-events: none;"></div>
           <span style="font-size: 42px; font-weight: 800; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">2</span>
         </div>
@@ -233,7 +230,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       
       <!-- Step 3 -->
       <div style="position: relative; z-index: 10; text-align: center; padding: 0 20px;">
-        <div style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(255, 139, 54, 0.15), 0 20px 40px -10px rgba(255, 139, 54, 0.4); position: relative;">
+        <div class="lux-step" style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(255, 139, 54, 0.15), 0 20px 40px -10px rgba(255, 139, 54, 0.4); position: relative;">
           <div style="position: absolute; inset: -2px; border-radius: 30px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), transparent); pointer-events: none;"></div>
           <span style="font-size: 42px; font-weight: 800; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">3</span>
         </div>
@@ -243,7 +240,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       
       <!-- Step 4 -->
       <div style="position: relative; z-index: 10; text-align: center; padding: 0 20px;">
-        <div style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(45, 140, 255, 0.15), 0 20px 40px -10px rgba(45, 140, 255, 0.4); position: relative;">
+        <div class="lux-step lux-step-blue" style="width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 28px; background: linear-gradient(145deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(45, 140, 255, 0.15), 0 20px 40px -10px rgba(45, 140, 255, 0.4); position: relative;">
           <div style="position: absolute; inset: -2px; border-radius: 30px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), transparent); pointer-events: none;"></div>
           <span style="font-size: 42px; font-weight: 800; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">4</span>
         </div>
@@ -296,32 +293,32 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
           <div style="padding: 24px 32px; text-align: center; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{COL_2_HEADER}}</div>
         </div>
         
-        <!-- Table rows -->
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.3s;">
+        <!-- Table rows with hover -->
+        <div class="lux-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
           <div style="padding: 22px 32px; font-size: 16px; font-weight: 500; color: #FFFFFF;">{{ROW_1_LABEL}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL1}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.4); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL2}}</div>
         </div>
         
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="lux-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
           <div style="padding: 22px 32px; font-size: 16px; font-weight: 500; color: #FFFFFF;">{{ROW_2_LABEL}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL1}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.4); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL2}}</div>
         </div>
         
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="lux-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
           <div style="padding: 22px 32px; font-size: 16px; font-weight: 500; color: #FFFFFF;">{{ROW_3_LABEL}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL1}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.4); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL2}}</div>
         </div>
         
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="lux-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
           <div style="padding: 22px 32px; font-size: 16px; font-weight: 500; color: #FFFFFF;">{{ROW_4_LABEL}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL1}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.4); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL2}}</div>
         </div>
         
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr;">
+        <div class="lux-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr;">
           <div style="padding: 22px 32px; font-size: 16px; font-weight: 500; color: #FFFFFF;">{{ROW_5_LABEL}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; font-weight: 700; color: #2D8CFF; text-shadow: 0 0 20px rgba(45, 140, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL1}}</div>
           <div style="padding: 22px 32px; text-align: center; font-size: 16px; color: rgba(255, 255, 255, 0.4); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL2}}</div>
@@ -361,7 +358,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch;">
       
       <!-- Plan 1 -->
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06); transition: all 0.4s ease;">
+      <div class="lux-pricing" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
         <div style="margin-bottom: 28px;">
           <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{PLAN_1_NAME}}</h3>
           <p style="font-size: 15px; color: #64748b;">{{PLAN_1_DESC}}</p>
@@ -373,14 +370,14 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         <ul style="flex-grow: 1; margin-bottom: 32px; color: #475569; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;">
           {{PLAN_1_FEATURES}}
         </ul>
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 600; font-size: 16px; background: #f1f5f9; color: #0f172a; text-decoration: none; transition: all 0.3s ease;">
+        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-btn-secondary"
+           style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 600; font-size: 16px; background: #f1f5f9; color: #0f172a; text-decoration: none;">
           Выбрать план
         </a>
       </div>
       
       <!-- Plan 2 (Featured) -->
-      <div style="position: relative; background: linear-gradient(145deg, #0f0f1a, #1a1a2e); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.3), 0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 80px -20px rgba(255, 139, 54, 0.3); transform: scale(1.04); z-index: 2;">
+      <div class="lux-pricing lux-pricing-featured" style="position: relative; background: linear-gradient(145deg, #0f0f1a, #1a1a2e); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.3), 0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 80px -20px rgba(255, 139, 54, 0.3); transform: scale(1.04); z-index: 2;">
         
         <!-- Gradient glow effect -->
         <div style="position: absolute; inset: -1px; border-radius: 29px; background: linear-gradient(145deg, rgba(255, 139, 54, 0.4), rgba(45, 140, 255, 0.2), rgba(255, 139, 54, 0.4)); z-index: -1;"></div>
@@ -403,15 +400,15 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
           <ul style="flex-grow: 1; margin-bottom: 32px; color: rgba(255, 255, 255, 0.8); padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;">
             {{PLAN_2_FEATURES}}
           </ul>
-          <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-             style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 700; font-size: 16px; background: linear-gradient(135deg, #FF8B36, #FF6B10); color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 25px -5px rgba(255, 139, 54, 0.5); transition: all 0.3s ease;">
+          <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-btn-primary"
+             style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 700; font-size: 16px; background: linear-gradient(135deg, #FF8B36, #FF6B10); color: #FFFFFF; text-decoration: none; box-shadow: 0 8px 25px -5px rgba(255, 139, 54, 0.5);">
             Начать бесплатно
           </a>
         </div>
       </div>
       
       <!-- Plan 3 -->
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06); transition: all 0.4s ease;">
+      <div class="lux-pricing" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.06);">
         <div style="margin-bottom: 28px;">
           <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{PLAN_3_NAME}}</h3>
           <p style="font-size: 15px; color: #64748b;">{{PLAN_3_DESC}}</p>
@@ -423,8 +420,8 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         <ul style="flex-grow: 1; margin-bottom: 32px; color: #475569; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;">
           {{PLAN_3_FEATURES}}
         </ul>
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 600; font-size: 16px; background: #f1f5f9; color: #0f172a; text-decoration: none; transition: all 0.3s ease;">
+        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-btn-secondary"
+           style="display: block; text-align: center; padding: 18px 28px; border-radius: 16px; font-weight: 600; font-size: 16px; background: #f1f5f9; color: #0f172a; text-decoration: none;">
           Связаться с нами
         </a>
       </div>
@@ -455,7 +452,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     
     <!-- Header -->
     <div style="text-align: center; margin-bottom: 64px;">
-      <div style="display: inline-flex; padding: 12px 28px; margin-bottom: 24px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.2), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.3); backdrop-filter: blur(10px);">
+      <div class="lux-badge" style="display: inline-flex; padding: 12px 28px; margin-bottom: 24px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.2), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.3); backdrop-filter: blur(10px);">
         <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #FF8B36;">{{SUBTITLE}}</span>
       </div>
       <h2 style="font-size: 40px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">{{TITLE}}</h2>
@@ -464,28 +461,28 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <!-- Stats grid -->
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;">
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+      <div class="lux-metric" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
         <div style="font-size: 52px; font-weight: 800; margin-bottom: 14px; color: #FF8B36; text-shadow: 0 0 60px rgba(255, 139, 54, 0.6);">{{STAT_1_VALUE}}</div>
         <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #FFFFFF;">{{STAT_1_LABEL}}</div>
         <div style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.5);">{{STAT_1_DESC}}</div>
       </div>
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-16px);">
+      <div class="lux-metric lux-metric-blue" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-16px);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
         <div style="font-size: 52px; font-weight: 800; margin-bottom: 14px; color: #2D8CFF; text-shadow: 0 0 60px rgba(45, 140, 255, 0.6);">{{STAT_2_VALUE}}</div>
         <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #FFFFFF;">{{STAT_2_LABEL}}</div>
         <div style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.5);">{{STAT_2_DESC}}</div>
       </div>
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-16px);">
+      <div class="lux-metric" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); transform: translateY(-16px);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
         <div style="font-size: 52px; font-weight: 800; margin-bottom: 14px; color: #FF8B36; text-shadow: 0 0 60px rgba(255, 139, 54, 0.6);">{{STAT_3_VALUE}}</div>
         <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #FFFFFF;">{{STAT_3_LABEL}}</div>
         <div style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.5);">{{STAT_3_DESC}}</div>
       </div>
       
-      <div style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
+      <div class="lux-metric lux-metric-blue" style="position: relative; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 28px; padding: 40px 32px; text-align: center; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);">
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
         <div style="font-size: 52px; font-weight: 800; margin-bottom: 14px; color: #2D8CFF; text-shadow: 0 0 60px rgba(45, 140, 255, 0.6);">{{STAT_4_VALUE}}</div>
         <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #FFFFFF;">{{STAT_4_LABEL}}</div>
@@ -506,7 +503,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   {
     id: "image-gallery",
     name: "Галерея изображений",
-    description: "Премиум галерея с glowing frames",
+    description: "Премиум галерея с hover zoom",
     useCase: "Демонстрация интерфейса, аналитика",
     placeholders: ["{{TITLE}}", "{{IMAGE_1}}", "{{IMAGE_1_TITLE}}", "{{IMAGE_1_DESC}}", "{{IMAGE_2}}", "{{IMAGE_2_TITLE}}", "{{IMAGE_2_DESC}}", "{{IMAGE_3}}", "{{IMAGE_3_TITLE}}", "{{IMAGE_3_DESC}}"],
     html: `<div style="position: relative; padding: 64px 56px; border-radius: 32px; background: linear-gradient(180deg, #fefefe 0%, #f8fafc 100%); overflow: hidden;">
@@ -521,10 +518,10 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div class="lux-card" style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1);">
         <div style="position: relative; overflow: hidden;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.7) 100%); z-index: 2;"></div>
-          <img src="{{IMAGE_1}}" alt="{{IMAGE_1_TITLE}}" style="width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease;" />
+          <img class="lux-image" src="{{IMAGE_1}}" alt="{{IMAGE_1_TITLE}}" style="width: 100%; height: 220px; object-fit: cover;" />
         </div>
         <div style="padding: 28px;">
           <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{IMAGE_1_TITLE}}</h4>
@@ -532,10 +529,10 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform: translateY(-20px);">
+      <div class="lux-card" style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1); transform: translateY(-20px);">
         <div style="position: relative; overflow: hidden;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.7) 100%); z-index: 2;"></div>
-          <img src="{{IMAGE_2}}" alt="{{IMAGE_2_TITLE}}" style="width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease;" />
+          <img class="lux-image" src="{{IMAGE_2}}" alt="{{IMAGE_2_TITLE}}" style="width: 100%; height: 220px; object-fit: cover;" />
         </div>
         <div style="padding: 28px;">
           <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{IMAGE_2_TITLE}}</h4>
@@ -543,10 +540,10 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+      <div class="lux-card" style="position: relative; background: rgba(255, 255, 255, 0.95); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.1);">
         <div style="position: relative; overflow: hidden;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.7) 100%); z-index: 2;"></div>
-          <img src="{{IMAGE_3}}" alt="{{IMAGE_3_TITLE}}" style="width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease;" />
+          <img class="lux-image" src="{{IMAGE_3}}" alt="{{IMAGE_3_TITLE}}" style="width: 100%; height: 220px; object-fit: cover;" />
         </div>
         <div style="padding: 28px;">
           <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a;">{{IMAGE_3_TITLE}}</h4>
@@ -580,9 +577,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     
     <div style="display: flex; flex-direction: column; gap: 20px;">
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; transition: all 0.4s ease; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);">
+      <div class="lux-faq" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04); overflow: hidden;">
         <div style="display: flex; align-items: flex-start; gap: 20px;">
-          <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
+          <div class="lux-icon" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div style="flex: 1;">
@@ -592,9 +589,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; transition: all 0.4s ease; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);">
+      <div class="lux-faq" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04); overflow: hidden;">
         <div style="display: flex; align-items: flex-start; gap: 20px;">
-          <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(45, 140, 255, 0.4);">
+          <div class="lux-icon lux-icon-blue" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(45, 140, 255, 0.4);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div style="flex: 1;">
@@ -604,9 +601,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; transition: all 0.4s ease; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);">
+      <div class="lux-faq" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04); overflow: hidden;">
         <div style="display: flex; align-items: flex-start; gap: 20px;">
-          <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
+          <div class="lux-icon" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div style="flex: 1;">
@@ -616,9 +613,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; transition: all 0.4s ease; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);">
+      <div class="lux-faq" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04); overflow: hidden;">
         <div style="display: flex; align-items: flex-start; gap: 20px;">
-          <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(45, 140, 255, 0.4);">
+          <div class="lux-icon lux-icon-blue" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(45, 140, 255, 0.4);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div style="flex: 1;">
@@ -628,9 +625,9 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
         </div>
       </div>
       
-      <div style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; transition: all 0.4s ease; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04);">
+      <div class="lux-faq" style="position: relative; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 32px 36px; box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.04); overflow: hidden;">
         <div style="display: flex; align-items: flex-start; gap: 20px;">
-          <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
+          <div class="lux-icon" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -5px rgba(255, 139, 54, 0.4);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div style="flex: 1;">
@@ -678,8 +675,8 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <p style="font-size: 20px; margin-bottom: 44px; line-height: 1.7; color: rgba(255, 255, 255, 0.7);">{{DESCRIPTION}}</p>
     
     <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
-      <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-         style="display: inline-flex; align-items: center; gap: 14px; padding: 22px 48px; border-radius: 18px; font-weight: 700; font-size: 17px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 50%, #FF8B36 100%); background-size: 200% 200%; color: #FFFFFF; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.5), 0 8px 25px -5px rgba(255, 139, 54, 0.5), 0 25px 50px -12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2); transition: all 0.4s ease; animation: shimmerCta 4s ease-in-out infinite;">
+      <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-btn-primary"
+         style="display: inline-flex; align-items: center; gap: 14px; padding: 22px 48px; border-radius: 18px; font-weight: 700; font-size: 17px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 50%, #FF8B36 100%); background-size: 200% 200%; color: #FFFFFF; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 139, 54, 0.5), 0 8px 25px -5px rgba(255, 139, 54, 0.5), 0 25px 50px -12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
         {{CTA_TEXT}}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -689,7 +686,6 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   
   <style>
     @keyframes floatCta { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-    @keyframes shimmerCta { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
   </style>
 </div>`
   },
@@ -700,7 +696,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   {
     id: "feature-spotlight",
     name: "Spotlight функции",
-    description: "Split layout с gradient column",
+    description: "Split layout с gradient column и hover pills",
     useCase: "Детальное описание функции, кейс",
     placeholders: ["{{BADGE}}", "{{TITLE}}", "{{DESCRIPTION}}", "{{IMAGE}}", "{{FEATURE_1}}", "{{FEATURE_2}}", "{{FEATURE_3}}", "{{FEATURE_4}}"],
     html: `<div style="position: relative; padding: 56px; border-radius: 32px; background: linear-gradient(180deg, #fefefe 0%, #f8fafc 100%); overflow: hidden;">
@@ -710,7 +706,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   <div style="position: relative; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
     
     <div>
-      <div style="display: inline-flex; padding: 12px 24px; margin-bottom: 24px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.15), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.2); backdrop-filter: blur(8px);">
+      <div class="lux-badge" style="display: inline-flex; padding: 12px 24px; margin-bottom: 24px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 139, 54, 0.15), rgba(255, 139, 54, 0.05)); border: 1px solid rgba(255, 139, 54, 0.2); backdrop-filter: blur(8px);">
         <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #FF8B36;">{{BADGE}}</span>
       </div>
       
@@ -720,29 +716,29 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
         
-        <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 139, 54, 0.06); border: 1px solid rgba(255, 139, 54, 0.1); transition: all 0.3s ease;">
-          <div style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(255, 139, 54, 0.4);">
+        <div class="lux-pill" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 139, 54, 0.06); border: 1px solid rgba(255, 139, 54, 0.1);">
+          <div class="lux-icon" style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(255, 139, 54, 0.4);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <span style="font-size: 15px; font-weight: 600; color: #0f172a;">{{FEATURE_1}}</span>
         </div>
         
-        <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(45, 140, 255, 0.06); border: 1px solid rgba(45, 140, 255, 0.1); transition: all 0.3s ease;">
-          <div style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(45, 140, 255, 0.4);">
+        <div class="lux-pill lux-pill-blue" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(45, 140, 255, 0.06); border: 1px solid rgba(45, 140, 255, 0.1);">
+          <div class="lux-icon lux-icon-blue" style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(45, 140, 255, 0.4);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <span style="font-size: 15px; font-weight: 600; color: #0f172a;">{{FEATURE_2}}</span>
         </div>
         
-        <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 139, 54, 0.06); border: 1px solid rgba(255, 139, 54, 0.1); transition: all 0.3s ease;">
-          <div style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(255, 139, 54, 0.4);">
+        <div class="lux-pill" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 139, 54, 0.06); border: 1px solid rgba(255, 139, 54, 0.1);">
+          <div class="lux-icon" style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(255, 139, 54, 0.4);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <span style="font-size: 15px; font-weight: 600; color: #0f172a;">{{FEATURE_3}}</span>
         </div>
         
-        <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(45, 140, 255, 0.06); border: 1px solid rgba(45, 140, 255, 0.1); transition: all 0.3s ease;">
-          <div style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(45, 140, 255, 0.4);">
+        <div class="lux-pill lux-pill-blue" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(45, 140, 255, 0.06); border: 1px solid rgba(45, 140, 255, 0.1);">
+          <div class="lux-icon lux-icon-blue" style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px -2px rgba(45, 140, 255, 0.4);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <span style="font-size: 15px; font-weight: 600; color: #0f172a;">{{FEATURE_4}}</span>
@@ -750,8 +746,8 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
       </div>
       
       <div style="margin-top: 36px;">
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: #FF8B36; text-decoration: none; transition: gap 0.3s ease;">
+        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" class="lux-link"
+           style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: #FF8B36; text-decoration: none;">
           Узнать подробнее
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -761,7 +757,7 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
     <div style="position: relative;">
       <div style="position: absolute; inset: -30px; border-radius: 32px; background: radial-gradient(ellipse at center, rgba(255, 139, 54, 0.15), transparent 70%);"></div>
       <div style="position: relative; padding: 3px; border-radius: 24px; background: linear-gradient(145deg, rgba(255, 139, 54, 0.4), rgba(45, 140, 255, 0.2), rgba(255, 139, 54, 0.4));">
-        <img src="{{IMAGE}}" alt="Feature" style="display: block; width: 100%; border-radius: 21px; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.2);" />
+        <img class="lux-image" src="{{IMAGE}}" alt="Feature" style="display: block; width: 100%; border-radius: 21px; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.2);" />
       </div>
     </div>
   </div>
