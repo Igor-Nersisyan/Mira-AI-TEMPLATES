@@ -651,7 +651,12 @@ export async function registerRoutes(
       res.setHeader("Content-Type", "text/event-stream");
       res.setHeader("Cache-Control", "no-cache");
       res.setHeader("Connection", "keep-alive");
+      res.setHeader("X-Accel-Buffering", "no");
       res.flushHeaders();
+      
+      if (res.socket) {
+        res.socket.setNoDelay(true);
+      }
 
       res.write(`data: ${JSON.stringify({ type: "html_start" })}\n\n`);
 
@@ -723,11 +728,12 @@ export async function registerRoutes(
                 
                 const wrapperHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;
                 
-                res.write(`data: ${JSON.stringify({ type: "html_block", html: wrapperHtml })}\n\n`);
+                const eventData = `data: ${JSON.stringify({ type: "html_block", html: wrapperHtml })}\n\n`;
+                res.write(eventData);
                 if (typeof (res as any).flush === 'function') {
                   (res as any).flush();
                 }
-                console.log(`[${new Date().toISOString()}] Emitted template block: ${templateObj.id} (${allRenderedBlocks.length} total)`);
+                console.log(`[${new Date().toISOString()}] Emitted html_block #${allRenderedBlocks.length}: ${templateObj.id}`);
               }
             } catch {
               // Template JSON incomplete or invalid, skip
