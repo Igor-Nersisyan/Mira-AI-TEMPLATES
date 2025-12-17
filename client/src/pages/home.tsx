@@ -214,10 +214,11 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative flex flex-col lg:flex-row h-screen overflow-hidden bg-gradient-to-br from-pink-100 via-purple-50 to-blue-100">
+    <div className="relative flex flex-col lg:flex-row h-screen overflow-hidden bg-background">
       <ChatBackground />
       
-      <div className="relative w-full lg:w-[30%] lg:min-w-[360px] lg:max-w-[480px] h-[50vh] lg:h-full border-b lg:border-b-0 lg:border-r border-border/50 flex-shrink-0">
+      <div className="relative w-full lg:w-[30%] lg:min-w-[360px] lg:max-w-[480px] h-[50vh] lg:h-full flex-shrink-0">
+        <div className="absolute inset-0 border-r border-border/40 bg-gradient-to-b from-card/80 via-card/60 to-card/80 backdrop-blur-xl" />
         <ChatPanel
           messages={messages}
           onSendMessage={handleSendMessage}
@@ -230,7 +231,7 @@ export default function Home() {
       
       <div className="relative flex-1 overflow-y-auto">
         <div className="relative z-10">
-          <div className="absolute inset-0 backdrop-blur-[2px] bg-white/15 pointer-events-none" style={{ minHeight: '100%', height: 'auto' }} />
+          <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-muted/30 pointer-events-none" style={{ minHeight: '100%', height: 'auto' }} />
           <div className="relative z-20">
             <DynamicContent 
               html={dynamicHtml} 
