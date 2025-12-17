@@ -9,52 +9,44 @@ export interface TemplateBlock {
 
 export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 1: HERO METRICS - Главный hero-блок с метриками
+  // TEMPLATE 1: HERO METRICS
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "hero-metrics",
     name: "Hero с метриками",
-    description: "Впечатляющий hero-блок с заголовком, описанием и плавающими метриками",
+    description: "Впечатляющий hero-блок с заголовком и метриками",
     useCase: "Вопросы о продукте, возможностях, общее знакомство",
     placeholders: ["{{TITLE}}", "{{SUBTITLE}}", "{{DESCRIPTION}}", "{{METRIC_1_VALUE}}", "{{METRIC_1_LABEL}}", "{{METRIC_2_VALUE}}", "{{METRIC_2_LABEL}}", "{{METRIC_3_VALUE}}", "{{METRIC_3_LABEL}}", "{{CTA_TEXT}}"],
-    html: `<div class="relative p-12 rounded-3xl gradient-dark overflow-hidden">
-  <div class="absolute inset-0 gradient-mesh opacity-60"></div>
-  <div class="absolute inset-0 grid-pattern opacity-20"></div>
-  <div class="absolute top-10 right-10 w-48 h-48 blob blob-animate gradient-primary opacity-15"></div>
-  <div class="absolute bottom-10 left-10 w-32 h-32 blob blob-animate gradient-secondary opacity-10" style="animation-delay: -2s;"></div>
+    html: `<div style="position: relative; padding: 60px 48px; border-radius: 24px; background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 50%, #1A1A1A 100%); overflow: hidden;">
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 30%, rgba(255, 139, 54, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(45, 140, 255, 0.12) 0%, transparent 50%);"></div>
   
-  <div class="relative z-10 max-w-4xl mx-auto text-center">
-    <div class="inline-flex items-center gap-2 px-5 py-2 mb-6 rounded-full glass-primary animate-slide-up">
-      <span class="text-sm font-semibold" style="color: #FF8B36;">{{SUBTITLE}}</span>
+  <div style="position: relative; z-index: 10; max-width: 800px; margin: 0 auto; text-align: center;">
+    <div style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; margin-bottom: 24px; border-radius: 999px; background: rgba(255, 139, 54, 0.15); border: 1px solid rgba(255, 139, 54, 0.3);">
+      <span style="font-size: 14px; font-weight: 600; color: #FF8B36;">{{SUBTITLE}}</span>
     </div>
     
-    <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight animate-slide-up" style="color: #FFFFFF; animation-delay: 0.1s;">
-      {{TITLE}}
-    </h1>
+    <h1 style="font-size: 42px; font-weight: 800; margin-bottom: 24px; line-height: 1.2; color: #FFFFFF;">{{TITLE}}</h1>
     
-    <p class="text-lg mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-up" style="color: rgba(255, 255, 255, 0.75); animation-delay: 0.2s;">
-      {{DESCRIPTION}}
-    </p>
+    <p style="font-size: 18px; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.7; color: rgba(255, 255, 255, 0.75);">{{DESCRIPTION}}</p>
     
     <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-       class="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-semibold gradient-primary glow-primary hover-lift animate-slide-up" 
-       style="color: #FFFFFF; animation-delay: 0.3s;">
+       style="display: inline-flex; align-items: center; gap: 12px; padding: 18px 36px; border-radius: 16px; font-weight: 600; font-size: 16px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 100%); color: #FFFFFF; text-decoration: none; box-shadow: 0 0 30px rgba(255, 139, 54, 0.4); transition: transform 0.3s, box-shadow 0.3s;">
       {{CTA_TEXT}}
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
     
-    <div class="grid grid-cols-3 gap-6 mt-14">
-      <div class="glass-dark rounded-2xl p-6 text-center hover-lift animate-slide-up" style="animation-delay: 0.4s;">
-        <div class="text-3xl md:text-4xl font-extrabold mb-2 text-glow" style="color: #FF8B36;">{{METRIC_1_VALUE}}</div>
-        <div class="text-sm font-medium" style="color: rgba(255, 255, 255, 0.7);">{{METRIC_1_LABEL}}</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px;">
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 32px 24px; text-align: center;">
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 8px; color: #FF8B36; text-shadow: 0 0 30px rgba(255, 139, 54, 0.5);">{{METRIC_1_VALUE}}</div>
+        <div style="font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.7);">{{METRIC_1_LABEL}}</div>
       </div>
-      <div class="glass-dark rounded-2xl p-6 text-center hover-lift animate-slide-up" style="animation-delay: 0.5s;">
-        <div class="text-3xl md:text-4xl font-extrabold mb-2" style="color: #2D8CFF; text-shadow: 0 0 30px rgba(45, 140, 255, 0.5);">{{METRIC_2_VALUE}}</div>
-        <div class="text-sm font-medium" style="color: rgba(255, 255, 255, 0.7);">{{METRIC_2_LABEL}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 32px 24px; text-align: center;">
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 8px; color: #2D8CFF; text-shadow: 0 0 30px rgba(45, 140, 255, 0.5);">{{METRIC_2_VALUE}}</div>
+        <div style="font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.7);">{{METRIC_2_LABEL}}</div>
       </div>
-      <div class="glass-dark rounded-2xl p-6 text-center hover-lift animate-slide-up" style="animation-delay: 0.6s;">
-        <div class="text-3xl md:text-4xl font-extrabold mb-2 text-glow" style="color: #FF8B36;">{{METRIC_3_VALUE}}</div>
-        <div class="text-sm font-medium" style="color: rgba(255, 255, 255, 0.7);">{{METRIC_3_LABEL}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 32px 24px; text-align: center;">
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 8px; color: #FF8B36; text-shadow: 0 0 30px rgba(255, 139, 54, 0.5);">{{METRIC_3_VALUE}}</div>
+        <div style="font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.7);">{{METRIC_3_LABEL}}</div>
       </div>
     </div>
   </div>
@@ -62,131 +54,113 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 2: BENTO FEATURES - Сетка возможностей Bento-стиль
+  // TEMPLATE 2: BENTO FEATURES
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "bento-features",
     name: "Bento-сетка возможностей",
-    description: "Современная Bento-сетка с разноразмерными карточками возможностей",
-    useCase: "Описание функций продукта, возможностей, преимуществ",
-    placeholders: ["{{SECTION_TITLE}}", "{{MAIN_TITLE}}", "{{MAIN_DESC}}", "{{MAIN_IMAGE}}", "{{FEATURE_1_TITLE}}", "{{FEATURE_1_DESC}}", "{{FEATURE_2_TITLE}}", "{{FEATURE_2_DESC}}", "{{FEATURE_3_TITLE}}", "{{FEATURE_3_DESC}}", "{{FEATURE_4_TITLE}}", "{{FEATURE_4_DESC}}"],
-    html: `<div class="relative p-10 rounded-3xl overflow-hidden" style="background: linear-gradient(180deg, #FAFAFA 0%, #F3F3F3 100%);">
-  <div class="absolute inset-0 dot-pattern opacity-40"></div>
+    description: "Современная Bento-сетка с карточками возможностей",
+    useCase: "Описание функций продукта, возможностей",
+    placeholders: ["{{SECTION_TITLE}}", "{{MAIN_TITLE}}", "{{MAIN_DESC}}", "{{FEATURE_1_TITLE}}", "{{FEATURE_1_DESC}}", "{{FEATURE_2_TITLE}}", "{{FEATURE_2_DESC}}", "{{FEATURE_3_TITLE}}", "{{FEATURE_3_DESC}}", "{{FEATURE_4_TITLE}}", "{{FEATURE_4_DESC}}"],
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: linear-gradient(180deg, #FAFAFA 0%, #F0F0F0 100%);">
+  <div style="text-align: center; margin-bottom: 40px;">
+    <div style="display: inline-flex; padding: 10px 20px; margin-bottom: 16px; border-radius: 999px; background: rgba(255, 139, 54, 0.1); border: 1px solid rgba(255, 139, 54, 0.2);">
+      <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #FF8B36;">{{SECTION_TITLE}}</span>
+    </div>
+  </div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-10">
-      <div class="inline-flex px-4 py-1.5 mb-4 rounded-full glass-primary animate-slide-up">
-        <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF8B36;">{{SECTION_TITLE}}</span>
-      </div>
+  <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;">
+    
+    <div style="grid-column: span 8; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; padding: 36px; transition: transform 0.3s, box-shadow 0.3s;">
+      <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #1A1A1A;">{{MAIN_TITLE}}</h3>
+      <p style="font-size: 16px; line-height: 1.7; color: #555555;">{{MAIN_DESC}}</p>
     </div>
     
-    <div class="grid grid-cols-12 gap-5" style="grid-auto-rows: minmax(140px, auto);">
-      
-      <div class="col-span-8 row-span-2 glass rounded-2xl p-8 hover-lift hover-glow animate-slide-up relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-40 h-40 gradient-radial-glow opacity-50"></div>
-        <div class="relative z-10">
-          <h3 class="text-2xl font-bold mb-3" style="color: #1A1A1A;">{{MAIN_TITLE}}</h3>
-          <p class="text-base mb-6 leading-relaxed" style="color: #555555;">{{MAIN_DESC}}</p>
-          <img src="{{MAIN_IMAGE}}" alt="" class="w-full rounded-xl shadow-luxury border" style="border-color: rgba(0,0,0,0.08); max-height: 240px; object-fit: cover;" />
-        </div>
+    <div style="grid-column: span 4; background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); border-radius: 20px; padding: 32px; box-shadow: 0 0 40px rgba(255, 139, 54, 0.2);">
+      <div style="width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 139, 54, 0.4);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
       </div>
-      
-      <div class="col-span-4 row-span-2 gradient-dark rounded-2xl p-7 hover-lift glow-primary animate-slide-up relative overflow-hidden" style="animation-delay: 0.1s;">
-        <div class="absolute bottom-0 right-0 w-32 h-32 blob gradient-primary opacity-20"></div>
-        <div class="relative z-10 h-full flex flex-col">
-          <div class="w-12 h-12 mb-5 rounded-xl gradient-primary flex items-center justify-center glow-primary animate-float">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-          <h3 class="text-xl font-bold mb-3" style="color: #FFFFFF;">{{FEATURE_1_TITLE}}</h3>
-          <p class="text-sm leading-relaxed flex-grow" style="color: rgba(255, 255, 255, 0.75);">{{FEATURE_1_DESC}}</p>
-          <div class="mt-5 pt-4" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <span class="inline-flex items-center gap-2 text-sm font-semibold" style="color: #FF8B36;">
-              Подробнее
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </span>
-          </div>
-        </div>
+      <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #FFFFFF;">{{FEATURE_1_TITLE}}</h4>
+      <p style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.75);">{{FEATURE_1_DESC}}</p>
+    </div>
+    
+    <div style="grid-column: span 4; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; padding: 28px;">
+      <div style="width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: rgba(45, 140, 255, 0.15); display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D8CFF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
-      
-      <div class="col-span-4 glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.2s;">
-        <div class="w-11 h-11 mb-4 rounded-xl flex items-center justify-center" style="background: rgba(45, 140, 255, 0.15);">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D8CFF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{FEATURE_2_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{FEATURE_2_DESC}}</p>
+      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{FEATURE_2_TITLE}}</h4>
+      <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{FEATURE_2_DESC}}</p>
+    </div>
+    
+    <div style="grid-column: span 4; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; padding: 28px;">
+      <div style="width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: rgba(255, 139, 54, 0.15); display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8B36" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
       </div>
-      
-      <div class="col-span-4 glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.3s;">
-        <div class="w-11 h-11 mb-4 rounded-xl flex items-center justify-center" style="background: rgba(255, 139, 54, 0.15);">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8B36" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{FEATURE_3_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{FEATURE_3_DESC}}</p>
+      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{FEATURE_3_TITLE}}</h4>
+      <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{FEATURE_3_DESC}}</p>
+    </div>
+    
+    <div style="grid-column: span 4; background: rgba(255, 139, 54, 0.08); border: 1px solid rgba(255, 139, 54, 0.2); border-radius: 20px; padding: 28px;">
+      <div style="width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 139, 54, 0.3);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      
-      <div class="col-span-4 glass-primary rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.4s;">
-        <div class="w-11 h-11 mb-4 rounded-xl gradient-primary flex items-center justify-center glow-primary">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{FEATURE_4_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{FEATURE_4_DESC}}</p>
-      </div>
+      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{FEATURE_4_TITLE}}</h4>
+      <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{FEATURE_4_DESC}}</p>
     </div>
   </div>
 </div>`
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 3: PROCESS STEPS - Визуальный процесс
+  // TEMPLATE 3: PROCESS STEPS
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "process-steps",
     name: "Шаги процесса",
-    description: "Визуальная последовательность шагов с иконками и анимациями",
-    useCase: "Как работает продукт, этапы процесса, инструкции",
+    description: "Визуальная последовательность шагов",
+    useCase: "Как работает продукт, этапы процесса",
     placeholders: ["{{TITLE}}", "{{STEP_1_TITLE}}", "{{STEP_1_DESC}}", "{{STEP_2_TITLE}}", "{{STEP_2_DESC}}", "{{STEP_3_TITLE}}", "{{STEP_3_DESC}}", "{{STEP_4_TITLE}}", "{{STEP_4_DESC}}"],
-    html: `<div class="relative p-10 rounded-3xl glass overflow-hidden">
-  <div class="absolute inset-0 gradient-mesh opacity-30"></div>
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 gradient-radial-glow opacity-40"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0, 0, 0, 0.06);">
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 139, 54, 0.08) 0%, transparent 60%); border-radius: 24px;"></div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #1A1A1A;">{{TITLE}}</h2>
+  <div style="position: relative; z-index: 10;">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2 style="font-size: 32px; font-weight: 800; color: #1A1A1A;">{{TITLE}}</h2>
     </div>
     
-    <div class="grid grid-cols-4 gap-8 relative">
-      <div class="absolute top-12 left-[12%] right-[12%] h-1 rounded-full" style="background: linear-gradient(90deg, #FF8B36, #2D8CFF, #FF8B36, #2D8CFF); opacity: 0.25;"></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative;">
+      <div style="position: absolute; top: 48px; left: 15%; right: 15%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, #FF8B36, #2D8CFF, #FF8B36, #2D8CFF); opacity: 0.2;"></div>
       
-      <div class="text-center relative animate-slide-up" style="animation-delay: 0.1s;">
-        <div class="w-24 h-24 mx-auto mb-6 rounded-3xl gradient-primary flex items-center justify-center glow-primary hover-lift animate-float relative z-10">
-          <span class="text-3xl font-extrabold" style="color: #FFFFFF;">1</span>
+      <div style="text-align: center; position: relative;">
+        <div style="width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 24px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(255, 139, 54, 0.4); position: relative; z-index: 10;">
+          <span style="font-size: 36px; font-weight: 800; color: #FFFFFF;">1</span>
         </div>
-        <h4 class="text-lg font-bold mb-3" style="color: #1A1A1A;">{{STEP_1_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{STEP_1_DESC}}</p>
+        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #1A1A1A;">{{STEP_1_TITLE}}</h4>
+        <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{STEP_1_DESC}}</p>
       </div>
       
-      <div class="text-center relative animate-slide-up" style="animation-delay: 0.2s;">
-        <div class="w-24 h-24 mx-auto mb-6 rounded-3xl gradient-secondary flex items-center justify-center hover-lift animate-float relative z-10" style="box-shadow: 0 0 30px rgba(45, 140, 255, 0.4); animation-delay: -1s;">
-          <span class="text-3xl font-extrabold" style="color: #FFFFFF;">2</span>
+      <div style="text-align: center; position: relative;">
+        <div style="width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 24px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(45, 140, 255, 0.4); position: relative; z-index: 10;">
+          <span style="font-size: 36px; font-weight: 800; color: #FFFFFF;">2</span>
         </div>
-        <h4 class="text-lg font-bold mb-3" style="color: #1A1A1A;">{{STEP_2_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{STEP_2_DESC}}</p>
+        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #1A1A1A;">{{STEP_2_TITLE}}</h4>
+        <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{STEP_2_DESC}}</p>
       </div>
       
-      <div class="text-center relative animate-slide-up" style="animation-delay: 0.3s;">
-        <div class="w-24 h-24 mx-auto mb-6 rounded-3xl gradient-primary flex items-center justify-center glow-primary hover-lift animate-float relative z-10" style="animation-delay: -2s;">
-          <span class="text-3xl font-extrabold" style="color: #FFFFFF;">3</span>
+      <div style="text-align: center; position: relative;">
+        <div style="width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 24px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(255, 139, 54, 0.4); position: relative; z-index: 10;">
+          <span style="font-size: 36px; font-weight: 800; color: #FFFFFF;">3</span>
         </div>
-        <h4 class="text-lg font-bold mb-3" style="color: #1A1A1A;">{{STEP_3_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{STEP_3_DESC}}</p>
+        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #1A1A1A;">{{STEP_3_TITLE}}</h4>
+        <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{STEP_3_DESC}}</p>
       </div>
       
-      <div class="text-center relative animate-slide-up" style="animation-delay: 0.4s;">
-        <div class="w-24 h-24 mx-auto mb-6 rounded-3xl gradient-secondary flex items-center justify-center hover-lift animate-float relative z-10" style="box-shadow: 0 0 30px rgba(45, 140, 255, 0.4); animation-delay: -3s;">
-          <span class="text-3xl font-extrabold" style="color: #FFFFFF;">4</span>
+      <div style="text-align: center; position: relative;">
+        <div style="width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 24px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(45, 140, 255, 0.4); position: relative; z-index: 10;">
+          <span style="font-size: 36px; font-weight: 800; color: #FFFFFF;">4</span>
         </div>
-        <h4 class="text-lg font-bold mb-3" style="color: #1A1A1A;">{{STEP_4_TITLE}}</h4>
-        <p class="text-sm leading-relaxed" style="color: #666666;">{{STEP_4_DESC}}</p>
+        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #1A1A1A;">{{STEP_4_TITLE}}</h4>
+        <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{STEP_4_DESC}}</p>
       </div>
     </div>
   </div>
@@ -194,59 +168,58 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 4: COMPARISON TABLE - Сравнительная таблица
+  // TEMPLATE 4: COMPARISON TABLE
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "comparison-table",
     name: "Сравнительная таблица",
-    description: "Драматичная таблица сравнения с AI vs обычный рекрутер",
-    useCase: "Сравнение с конкурентами, преимущества AI, до/после",
+    description: "Таблица сравнения AI vs обычный рекрутер",
+    useCase: "Сравнение с конкурентами, преимущества AI",
     placeholders: ["{{TITLE}}", "{{COL_1_HEADER}}", "{{COL_2_HEADER}}", "{{ROW_1_LABEL}}", "{{ROW_1_COL1}}", "{{ROW_1_COL2}}", "{{ROW_2_LABEL}}", "{{ROW_2_COL1}}", "{{ROW_2_COL2}}", "{{ROW_3_LABEL}}", "{{ROW_3_COL1}}", "{{ROW_3_COL2}}", "{{ROW_4_LABEL}}", "{{ROW_4_COL1}}", "{{ROW_4_COL2}}", "{{ROW_5_LABEL}}", "{{ROW_5_COL1}}", "{{ROW_5_COL2}}"],
-    html: `<div class="relative p-10 rounded-3xl gradient-dark overflow-hidden">
-  <div class="absolute inset-0 grid-pattern opacity-15"></div>
-  <div class="absolute top-0 left-0 w-80 h-80 gradient-radial-glow opacity-40"></div>
-  <div class="absolute bottom-0 right-0 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(45, 140, 255, 0.15) 0%, transparent 60%);"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); overflow: hidden;">
+  <div style="position: absolute; top: 0; left: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255, 139, 54, 0.2) 0%, transparent 60%);"></div>
+  <div style="position: absolute; bottom: 0; right: 0; width: 250px; height: 250px; background: radial-gradient(circle, rgba(45, 140, 255, 0.15) 0%, transparent 60%);"></div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #FFFFFF;">{{TITLE}}</h2>
+  <div style="position: relative; z-index: 10;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 style="font-size: 32px; font-weight: 800; color: #FFFFFF;">{{TITLE}}</h2>
     </div>
     
-    <div class="glass-dark rounded-2xl overflow-hidden animate-slide-up" style="animation-delay: 0.1s;">
-      <div class="grid grid-cols-[1.8fr_1fr_1fr]" style="background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-        <div class="p-5 text-xs font-bold uppercase tracking-wider" style="color: rgba(255, 255, 255, 0.5);">Критерий</div>
-        <div class="p-5 text-center text-sm font-bold glass-primary" style="color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.08);">{{COL_1_HEADER}}</div>
-        <div class="p-5 text-center text-sm font-semibold" style="color: rgba(255, 255, 255, 0.6); border-left: 1px solid rgba(255, 255, 255, 0.08);">{{COL_2_HEADER}}</div>
+    <div style="background: rgba(26, 26, 26, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; overflow: hidden;">
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr; background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+        <div style="padding: 20px 24px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.5);">Критерий</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 14px; font-weight: 700; color: #FF8B36; background: rgba(255, 139, 54, 0.1); border-left: 1px solid rgba(255, 255, 255, 0.08);">{{COL_1_HEADER}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.6); border-left: 1px solid rgba(255, 255, 255, 0.08);">{{COL_2_HEADER}}</div>
       </div>
       
-      <div class="grid grid-cols-[1.8fr_1fr_1fr] hover-elevate" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-        <div class="p-5 text-base font-medium" style="color: #FFFFFF;">{{ROW_1_LABEL}}</div>
-        <div class="p-5 text-center text-base font-bold" style="color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL1}}</div>
-        <div class="p-5 text-center text-base" style="color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL2}}</div>
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="padding: 20px 24px; font-size: 15px; font-weight: 500; color: #FFFFFF;">{{ROW_1_LABEL}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL1}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_1_COL2}}</div>
       </div>
       
-      <div class="grid grid-cols-[1.8fr_1fr_1fr] hover-elevate" style="background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-        <div class="p-5 text-base font-medium" style="color: #FFFFFF;">{{ROW_2_LABEL}}</div>
-        <div class="p-5 text-center text-base font-bold" style="color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL1}}</div>
-        <div class="p-5 text-center text-base" style="color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL2}}</div>
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="padding: 20px 24px; font-size: 15px; font-weight: 500; color: #FFFFFF;">{{ROW_2_LABEL}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL1}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_2_COL2}}</div>
       </div>
       
-      <div class="grid grid-cols-[1.8fr_1fr_1fr] hover-elevate" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-        <div class="p-5 text-base font-medium" style="color: #FFFFFF;">{{ROW_3_LABEL}}</div>
-        <div class="p-5 text-center text-base font-bold" style="color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL1}}</div>
-        <div class="p-5 text-center text-base" style="color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL2}}</div>
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="padding: 20px 24px; font-size: 15px; font-weight: 500; color: #FFFFFF;">{{ROW_3_LABEL}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL1}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_3_COL2}}</div>
       </div>
       
-      <div class="grid grid-cols-[1.8fr_1fr_1fr] hover-elevate" style="background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
-        <div class="p-5 text-base font-medium" style="color: #FFFFFF;">{{ROW_4_LABEL}}</div>
-        <div class="p-5 text-center text-base font-bold" style="color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL1}}</div>
-        <div class="p-5 text-center text-base" style="color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL2}}</div>
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="padding: 20px 24px; font-size: 15px; font-weight: 500; color: #FFFFFF;">{{ROW_4_LABEL}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; font-weight: 700; color: #FF8B36; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL1}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_4_COL2}}</div>
       </div>
       
-      <div class="grid grid-cols-[1.8fr_1fr_1fr] hover-elevate">
-        <div class="p-5 text-base font-medium" style="color: #FFFFFF;">{{ROW_5_LABEL}}</div>
-        <div class="p-5 text-center text-base font-bold" style="color: #2D8CFF; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL1}}</div>
-        <div class="p-5 text-center text-base" style="color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL2}}</div>
+      <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr;">
+        <div style="padding: 20px 24px; font-size: 15px; font-weight: 500; color: #FFFFFF;">{{ROW_5_LABEL}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; font-weight: 700; color: #2D8CFF; border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL1}}</div>
+        <div style="padding: 20px 24px; text-align: center; font-size: 15px; color: rgba(255, 255, 255, 0.5); border-left: 1px solid rgba(255, 255, 255, 0.05);">{{ROW_5_COL2}}</div>
       </div>
     </div>
   </div>
@@ -254,136 +227,128 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 5: PRICING CARDS - Тарифы/Цены
+  // TEMPLATE 5: PRICING CARDS
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "pricing-cards",
     name: "Карточки тарифов",
-    description: "Элегантные карточки тарифов с выделенным рекомендуемым планом",
+    description: "Элегантные карточки тарифов",
     useCase: "Цены, тарифы, стоимость услуг",
     placeholders: ["{{TITLE}}", "{{PLAN_1_NAME}}", "{{PLAN_1_PRICE}}", "{{PLAN_1_PERIOD}}", "{{PLAN_1_DESC}}", "{{PLAN_1_FEATURES}}", "{{PLAN_2_NAME}}", "{{PLAN_2_PRICE}}", "{{PLAN_2_PERIOD}}", "{{PLAN_2_DESC}}", "{{PLAN_2_FEATURES}}", "{{PLAN_3_NAME}}", "{{PLAN_3_PRICE}}", "{{PLAN_3_PERIOD}}", "{{PLAN_3_DESC}}", "{{PLAN_3_FEATURES}}"],
-    html: `<div class="relative p-10 rounded-3xl overflow-hidden" style="background: linear-gradient(180deg, #FAFAFA 0%, #F0F0F0 100%);">
-  <div class="absolute inset-0 grid-pattern opacity-20"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: linear-gradient(180deg, #FAFAFA 0%, #F0F0F0 100%);">
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h2 style="font-size: 32px; font-weight: 800; color: #1A1A1A;">{{TITLE}}</h2>
+  </div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #1A1A1A;">{{TITLE}}</h2>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch;">
+    
+    <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; padding: 36px; display: flex; flex-direction: column;">
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{PLAN_1_NAME}}</h3>
+        <p style="font-size: 14px; color: #666666;">{{PLAN_1_DESC}}</p>
+      </div>
+      <div style="margin-bottom: 24px;">
+        <span style="font-size: 40px; font-weight: 800; color: #1A1A1A;">{{PLAN_1_PRICE}}</span>
+        <span style="font-size: 14px; color: #888888;">{{PLAN_1_PERIOD}}</span>
+      </div>
+      <ul style="flex-grow: 1; margin-bottom: 24px; color: #555555; padding-left: 0; list-style: none;">
+        {{PLAN_1_FEATURES}}
+      </ul>
+      <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
+         style="display: block; text-align: center; padding: 16px 24px; border-radius: 12px; font-weight: 600; background: #F0F0F0; color: #1A1A1A; text-decoration: none; transition: background 0.3s;">
+        Выбрать план
+      </a>
     </div>
     
-    <div class="grid grid-cols-3 gap-6 items-stretch">
-      
-      <div class="glass rounded-2xl p-8 flex flex-col hover-lift hover-glow animate-slide-up" style="animation-delay: 0.1s;">
-        <div class="mb-6">
-          <h3 class="text-xl font-bold mb-2" style="color: #1A1A1A;">{{PLAN_1_NAME}}</h3>
-          <p class="text-sm" style="color: #666666;">{{PLAN_1_DESC}}</p>
-        </div>
-        <div class="mb-6">
-          <span class="text-4xl font-extrabold" style="color: #1A1A1A;">{{PLAN_1_PRICE}}</span>
-          <span class="text-sm" style="color: #888888;">{{PLAN_1_PERIOD}}</span>
-        </div>
-        <ul class="flex-grow mb-6 space-y-3" style="color: #555555;">
-          {{PLAN_1_FEATURES}}
-        </ul>
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           class="block text-center py-3.5 px-6 rounded-xl font-semibold hover-lift" 
-           style="background: #F0F0F0; color: #1A1A1A;">
-          Выбрать план
-        </a>
+    <div style="background: linear-gradient(135deg, #1A1A1A, #2D2D2D); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; box-shadow: 0 0 60px rgba(255, 139, 54, 0.3); transform: scale(1.05); position: relative; z-index: 2;">
+      <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 8px 20px; border-radius: 999px; background: linear-gradient(135deg, #FF8B36, #FF6B10); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #FFFFFF;">Рекомендуем</div>
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #FFFFFF;">{{PLAN_2_NAME}}</h3>
+        <p style="font-size: 14px; color: rgba(255, 255, 255, 0.65);">{{PLAN_2_DESC}}</p>
       </div>
-      
-      <div class="gradient-dark rounded-2xl p-8 flex flex-col shadow-floating glow-primary animate-slide-up relative" style="animation-delay: 0.2s; transform: scale(1.05); z-index: 2;">
-        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full gradient-primary text-xs font-bold uppercase tracking-wide" style="color: #FFFFFF;">Рекомендуем</div>
-        <div class="mb-6">
-          <h3 class="text-xl font-bold mb-2" style="color: #FFFFFF;">{{PLAN_2_NAME}}</h3>
-          <p class="text-sm" style="color: rgba(255, 255, 255, 0.65);">{{PLAN_2_DESC}}</p>
-        </div>
-        <div class="mb-6">
-          <span class="text-4xl font-extrabold text-glow" style="color: #FF8B36;">{{PLAN_2_PRICE}}</span>
-          <span class="text-sm" style="color: rgba(255, 255, 255, 0.6);">{{PLAN_2_PERIOD}}</span>
-        </div>
-        <ul class="flex-grow mb-6 space-y-3" style="color: rgba(255, 255, 255, 0.85);">
-          {{PLAN_2_FEATURES}}
-        </ul>
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           class="block text-center py-3.5 px-6 rounded-xl font-semibold gradient-primary glow-primary hover-lift" 
-           style="color: #FFFFFF;">
-          Начать бесплатно
-        </a>
+      <div style="margin-bottom: 24px;">
+        <span style="font-size: 40px; font-weight: 800; color: #FF8B36; text-shadow: 0 0 30px rgba(255, 139, 54, 0.5);">{{PLAN_2_PRICE}}</span>
+        <span style="font-size: 14px; color: rgba(255, 255, 255, 0.6);">{{PLAN_2_PERIOD}}</span>
       </div>
-      
-      <div class="glass rounded-2xl p-8 flex flex-col hover-lift hover-glow animate-slide-up" style="animation-delay: 0.3s;">
-        <div class="mb-6">
-          <h3 class="text-xl font-bold mb-2" style="color: #1A1A1A;">{{PLAN_3_NAME}}</h3>
-          <p class="text-sm" style="color: #666666;">{{PLAN_3_DESC}}</p>
-        </div>
-        <div class="mb-6">
-          <span class="text-4xl font-extrabold" style="color: #1A1A1A;">{{PLAN_3_PRICE}}</span>
-          <span class="text-sm" style="color: #888888;">{{PLAN_3_PERIOD}}</span>
-        </div>
-        <ul class="flex-grow mb-6 space-y-3" style="color: #555555;">
-          {{PLAN_3_FEATURES}}
-        </ul>
-        <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           class="block text-center py-3.5 px-6 rounded-xl font-semibold hover-lift" 
-           style="background: #F0F0F0; color: #1A1A1A;">
-          Связаться с нами
-        </a>
+      <ul style="flex-grow: 1; margin-bottom: 24px; color: rgba(255, 255, 255, 0.85); padding-left: 0; list-style: none;">
+        {{PLAN_2_FEATURES}}
+      </ul>
+      <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
+         style="display: block; text-align: center; padding: 16px 24px; border-radius: 12px; font-weight: 600; background: linear-gradient(135deg, #FF8B36, #FF6B10); color: #FFFFFF; text-decoration: none; box-shadow: 0 0 30px rgba(255, 139, 54, 0.4);">
+        Начать бесплатно
+      </a>
+    </div>
+    
+    <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; padding: 36px; display: flex; flex-direction: column;">
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{PLAN_3_NAME}}</h3>
+        <p style="font-size: 14px; color: #666666;">{{PLAN_3_DESC}}</p>
       </div>
+      <div style="margin-bottom: 24px;">
+        <span style="font-size: 40px; font-weight: 800; color: #1A1A1A;">{{PLAN_3_PRICE}}</span>
+        <span style="font-size: 14px; color: #888888;">{{PLAN_3_PERIOD}}</span>
+      </div>
+      <ul style="flex-grow: 1; margin-bottom: 24px; color: #555555; padding-left: 0; list-style: none;">
+        {{PLAN_3_FEATURES}}
+      </ul>
+      <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
+         style="display: block; text-align: center; padding: 16px 24px; border-radius: 12px; font-weight: 600; background: #F0F0F0; color: #1A1A1A; text-decoration: none; transition: background 0.3s;">
+        Связаться с нами
+      </a>
     </div>
   </div>
 </div>`
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 6: STATS SHOWCASE - Галерея статистики
+  // TEMPLATE 6: STATS SHOWCASE
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "stats-showcase",
     name: "Витрина статистики",
-    description: "Впечатляющие метрики с большими числами и свечением",
-    useCase: "Результаты, экономия, эффективность, достижения",
+    description: "Впечатляющие метрики с большими числами",
+    useCase: "Результаты, экономия, эффективность",
     placeholders: ["{{TITLE}}", "{{SUBTITLE}}", "{{STAT_1_VALUE}}", "{{STAT_1_LABEL}}", "{{STAT_1_DESC}}", "{{STAT_2_VALUE}}", "{{STAT_2_LABEL}}", "{{STAT_2_DESC}}", "{{STAT_3_VALUE}}", "{{STAT_3_LABEL}}", "{{STAT_3_DESC}}", "{{STAT_4_VALUE}}", "{{STAT_4_LABEL}}", "{{STAT_4_DESC}}"],
-    html: `<div class="relative p-14 rounded-3xl gradient-dark overflow-hidden">
-  <div class="absolute inset-0 noise-overlay opacity-50"></div>
-  <div class="absolute top-1/4 left-1/4 w-80 h-80 blob blob-animate gradient-primary opacity-15"></div>
-  <div class="absolute bottom-1/4 right-1/4 w-64 h-64 blob blob-animate gradient-secondary opacity-10" style="animation-delay: -3s;"></div>
+    html: `<div style="position: relative; padding: 56px 48px; border-radius: 24px; background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); overflow: hidden;">
+  <div style="position: absolute; top: 20%; left: 20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255, 139, 54, 0.15) 0%, transparent 60%);"></div>
+  <div style="position: absolute; bottom: 20%; right: 20%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(45, 140, 255, 0.1) 0%, transparent 60%);"></div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-14">
-      <div class="inline-flex px-5 py-2 mb-5 rounded-full glass-primary animate-slide-up">
-        <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF8B36;">{{SUBTITLE}}</span>
+  <div style="position: relative; z-index: 10;">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <div style="display: inline-flex; padding: 10px 24px; margin-bottom: 20px; border-radius: 999px; background: rgba(255, 139, 54, 0.15); border: 1px solid rgba(255, 139, 54, 0.3);">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #FF8B36;">{{SUBTITLE}}</span>
       </div>
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #FFFFFF; animation-delay: 0.1s;">{{TITLE}}</h2>
+      <h2 style="font-size: 32px; font-weight: 800; color: #FFFFFF;">{{TITLE}}</h2>
     </div>
     
-    <div class="grid grid-cols-4 gap-6">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
       
-      <div class="glass-dark rounded-2xl p-8 text-center hover-lift animate-pulse-glow animate-slide-up relative overflow-hidden" style="animation-delay: 0.2s;">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px" style="background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
-        <div class="text-5xl font-extrabold mb-3 text-glow" style="color: #FF8B36;">{{STAT_1_VALUE}}</div>
-        <div class="text-base font-semibold mb-2" style="color: #FFFFFF;">{{STAT_1_LABEL}}</div>
-        <div class="text-xs leading-relaxed" style="color: rgba(255, 255, 255, 0.55);">{{STAT_1_DESC}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 36px 28px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
+        <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px; color: #FF8B36; text-shadow: 0 0 40px rgba(255, 139, 54, 0.5);">{{STAT_1_VALUE}}</div>
+        <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #FFFFFF;">{{STAT_1_LABEL}}</div>
+        <div style="font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.55);">{{STAT_1_DESC}}</div>
       </div>
       
-      <div class="glass-dark rounded-2xl p-8 text-center hover-lift animate-slide-up relative overflow-hidden" style="animation-delay: 0.3s;">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px" style="background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
-        <div class="text-5xl font-extrabold mb-3" style="color: #2D8CFF; text-shadow: 0 0 40px rgba(45, 140, 255, 0.5);">{{STAT_2_VALUE}}</div>
-        <div class="text-base font-semibold mb-2" style="color: #FFFFFF;">{{STAT_2_LABEL}}</div>
-        <div class="text-xs leading-relaxed" style="color: rgba(255, 255, 255, 0.55);">{{STAT_2_DESC}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 36px 28px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
+        <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px; color: #2D8CFF; text-shadow: 0 0 40px rgba(45, 140, 255, 0.5);">{{STAT_2_VALUE}}</div>
+        <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #FFFFFF;">{{STAT_2_LABEL}}</div>
+        <div style="font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.55);">{{STAT_2_DESC}}</div>
       </div>
       
-      <div class="glass-dark rounded-2xl p-8 text-center hover-lift animate-pulse-glow animate-slide-up relative overflow-hidden" style="animation-delay: 0.4s;">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px" style="background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
-        <div class="text-5xl font-extrabold mb-3 text-glow" style="color: #FF8B36;">{{STAT_3_VALUE}}</div>
-        <div class="text-base font-semibold mb-2" style="color: #FFFFFF;">{{STAT_3_LABEL}}</div>
-        <div class="text-xs leading-relaxed" style="color: rgba(255, 255, 255, 0.55);">{{STAT_3_DESC}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 36px 28px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #FF8B36, transparent);"></div>
+        <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px; color: #FF8B36; text-shadow: 0 0 40px rgba(255, 139, 54, 0.5);">{{STAT_3_VALUE}}</div>
+        <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #FFFFFF;">{{STAT_3_LABEL}}</div>
+        <div style="font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.55);">{{STAT_3_DESC}}</div>
       </div>
       
-      <div class="glass-dark rounded-2xl p-8 text-center hover-lift animate-slide-up relative overflow-hidden" style="animation-delay: 0.5s;">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px" style="background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
-        <div class="text-5xl font-extrabold mb-3" style="color: #2D8CFF; text-shadow: 0 0 40px rgba(45, 140, 255, 0.5);">{{STAT_4_VALUE}}</div>
-        <div class="text-base font-semibold mb-2" style="color: #FFFFFF;">{{STAT_4_LABEL}}</div>
-        <div class="text-xs leading-relaxed" style="color: rgba(255, 255, 255, 0.55);">{{STAT_4_DESC}}</div>
+      <div style="background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 36px 28px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #2D8CFF, transparent);"></div>
+        <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px; color: #2D8CFF; text-shadow: 0 0 40px rgba(45, 140, 255, 0.5);">{{STAT_4_VALUE}}</div>
+        <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #FFFFFF;">{{STAT_4_LABEL}}</div>
+        <div style="font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.55);">{{STAT_4_DESC}}</div>
       </div>
     </div>
   </div>
@@ -391,55 +356,54 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 7: IMAGE GALLERY - Галерея скриншотов
+  // TEMPLATE 7: IMAGE GALLERY
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "image-gallery",
     name: "Галерея изображений",
-    description: "Красивая галерея скриншотов продукта с описаниями",
-    useCase: "Демонстрация интерфейса, аналитика, отчёты, функции",
+    description: "Красивая галерея скриншотов",
+    useCase: "Демонстрация интерфейса, аналитика",
     placeholders: ["{{TITLE}}", "{{IMAGE_1}}", "{{IMAGE_1_TITLE}}", "{{IMAGE_1_DESC}}", "{{IMAGE_2}}", "{{IMAGE_2_TITLE}}", "{{IMAGE_2_DESC}}", "{{IMAGE_3}}", "{{IMAGE_3_TITLE}}", "{{IMAGE_3_DESC}}"],
-    html: `<div class="relative p-10 rounded-3xl glass overflow-hidden">
-  <div class="absolute inset-0 gradient-mesh opacity-20"></div>
-  <div class="absolute top-0 left-0 right-0 h-72" style="background: linear-gradient(180deg, rgba(255, 139, 54, 0.05) 0%, transparent 100%);"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06);">
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 200px; background: linear-gradient(180deg, rgba(255, 139, 54, 0.05) 0%, transparent 100%); border-radius: 24px 24px 0 0;"></div>
   
-  <div class="relative z-10">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #1A1A1A;">{{TITLE}}</h2>
+  <div style="position: relative; z-index: 10;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 style="font-size: 32px; font-weight: 800; color: #1A1A1A;">{{TITLE}}</h2>
     </div>
     
-    <div class="grid grid-cols-3 gap-6">
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
       
-      <div class="glass rounded-2xl overflow-hidden shadow-luxury hover-lift hover-glow animate-slide-up group" style="animation-delay: 0.1s;">
-        <div class="relative overflow-hidden">
-          <img src="{{IMAGE_1}}" alt="{{IMAGE_1_TITLE}}" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);">
+        <div style="position: relative; overflow: hidden;">
+          <img src="{{IMAGE_1}}" alt="{{IMAGE_1_TITLE}}" style="width: 100%; height: 180px; object-fit: cover;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
         </div>
-        <div class="p-6">
-          <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{IMAGE_1_TITLE}}</h4>
-          <p class="text-sm leading-relaxed" style="color: #666666;">{{IMAGE_1_DESC}}</p>
+        <div style="padding: 24px;">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{IMAGE_1_TITLE}}</h4>
+          <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{IMAGE_1_DESC}}</p>
         </div>
       </div>
       
-      <div class="glass rounded-2xl overflow-hidden shadow-luxury hover-lift hover-glow animate-slide-up group" style="animation-delay: 0.2s;">
-        <div class="relative overflow-hidden">
-          <img src="{{IMAGE_2}}" alt="{{IMAGE_2_TITLE}}" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);">
+        <div style="position: relative; overflow: hidden;">
+          <img src="{{IMAGE_2}}" alt="{{IMAGE_2_TITLE}}" style="width: 100%; height: 180px; object-fit: cover;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
         </div>
-        <div class="p-6">
-          <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{IMAGE_2_TITLE}}</h4>
-          <p class="text-sm leading-relaxed" style="color: #666666;">{{IMAGE_2_DESC}}</p>
+        <div style="padding: 24px;">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{IMAGE_2_TITLE}}</h4>
+          <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{IMAGE_2_DESC}}</p>
         </div>
       </div>
       
-      <div class="glass rounded-2xl overflow-hidden shadow-luxury hover-lift hover-glow animate-slide-up group" style="animation-delay: 0.3s;">
-        <div class="relative overflow-hidden">
-          <img src="{{IMAGE_3}}" alt="{{IMAGE_3_TITLE}}" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);">
+        <div style="position: relative; overflow: hidden;">
+          <img src="{{IMAGE_3}}" alt="{{IMAGE_3_TITLE}}" style="width: 100%; height: 180px; object-fit: cover;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);"></div>
         </div>
-        <div class="p-6">
-          <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{IMAGE_3_TITLE}}</h4>
-          <p class="text-sm leading-relaxed" style="color: #666666;">{{IMAGE_3_DESC}}</p>
+        <div style="padding: 24px;">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1A1A1A;">{{IMAGE_3_TITLE}}</h4>
+          <p style="font-size: 14px; line-height: 1.6; color: #666666;">{{IMAGE_3_DESC}}</p>
         </div>
       </div>
     </div>
@@ -448,81 +412,80 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 8: FAQ LIST - Частые вопросы
+  // TEMPLATE 8: FAQ LIST
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "faq-list",
     name: "Список FAQ",
     description: "Элегантный список часто задаваемых вопросов",
-    useCase: "Ответы на вопросы, FAQ, объяснения",
+    useCase: "Ответы на вопросы, FAQ",
     placeholders: ["{{TITLE}}", "{{Q1}}", "{{A1}}", "{{Q2}}", "{{A2}}", "{{Q3}}", "{{A3}}", "{{Q4}}", "{{A4}}", "{{Q5}}", "{{A5}}"],
-    html: `<div class="relative p-10 rounded-3xl overflow-hidden" style="background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);">
-  <div class="absolute top-0 right-0 w-48 h-48 gradient-radial-glow opacity-30"></div>
-  <div class="absolute bottom-0 left-0 w-32 h-32" style="background: radial-gradient(circle, rgba(45, 140, 255, 0.1) 0%, transparent 60%);"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);">
+  <div style="position: absolute; top: 0; right: 0; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255, 139, 54, 0.1) 0%, transparent 60%);"></div>
   
-  <div class="relative z-10 max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-extrabold animate-slide-up" style="color: #1A1A1A;">{{TITLE}}</h2>
+  <div style="position: relative; z-index: 10; max-width: 800px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 style="font-size: 32px; font-weight: 800; color: #1A1A1A;">{{TITLE}}</h2>
     </div>
     
-    <div class="space-y-4">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
       
-      <div class="glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.1s;">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 flex-shrink-0 rounded-lg gradient-primary flex items-center justify-center glow-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 28px;">
+        <div style="display: flex; align-items: flex-start; gap: 16px;">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 139, 54, 0.3);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div class="flex-1">
-            <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{Q1}}</h4>
-            <p class="text-sm leading-relaxed" style="color: #666666;">{{A1}}</p>
+          <div style="flex: 1;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #1A1A1A;">{{Q1}}</h4>
+            <p style="font-size: 14px; line-height: 1.7; color: #666666; margin: 0;">{{A1}}</p>
           </div>
         </div>
       </div>
       
-      <div class="glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.15s;">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 flex-shrink-0 rounded-lg gradient-secondary flex items-center justify-center" style="box-shadow: 0 0 20px rgba(45, 140, 255, 0.3);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 28px;">
+        <div style="display: flex; align-items: flex-start; gap: 16px;">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(45, 140, 255, 0.3);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div class="flex-1">
-            <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{Q2}}</h4>
-            <p class="text-sm leading-relaxed" style="color: #666666;">{{A2}}</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.2s;">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 flex-shrink-0 rounded-lg gradient-primary flex items-center justify-center glow-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <div class="flex-1">
-            <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{Q3}}</h4>
-            <p class="text-sm leading-relaxed" style="color: #666666;">{{A3}}</p>
+          <div style="flex: 1;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #1A1A1A;">{{Q2}}</h4>
+            <p style="font-size: 14px; line-height: 1.7; color: #666666; margin: 0;">{{A2}}</p>
           </div>
         </div>
       </div>
       
-      <div class="glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.25s;">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 flex-shrink-0 rounded-lg gradient-secondary flex items-center justify-center" style="box-shadow: 0 0 20px rgba(45, 140, 255, 0.3);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 28px;">
+        <div style="display: flex; align-items: flex-start; gap: 16px;">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 139, 54, 0.3);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div class="flex-1">
-            <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{Q4}}</h4>
-            <p class="text-sm leading-relaxed" style="color: #666666;">{{A4}}</p>
+          <div style="flex: 1;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #1A1A1A;">{{Q3}}</h4>
+            <p style="font-size: 14px; line-height: 1.7; color: #666666; margin: 0;">{{A3}}</p>
           </div>
         </div>
       </div>
       
-      <div class="glass rounded-2xl p-6 hover-lift hover-glow animate-slide-up" style="animation-delay: 0.3s;">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 flex-shrink-0 rounded-lg gradient-primary flex items-center justify-center glow-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 28px;">
+        <div style="display: flex; align-items: flex-start; gap: 16px;">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(45, 140, 255, 0.3);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div class="flex-1">
-            <h4 class="text-base font-bold mb-2" style="color: #1A1A1A;">{{Q5}}</h4>
-            <p class="text-sm leading-relaxed" style="color: #666666;">{{A5}}</p>
+          <div style="flex: 1;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #1A1A1A;">{{Q4}}</h4>
+            <p style="font-size: 14px; line-height: 1.7; color: #666666; margin: 0;">{{A4}}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 20px; padding: 28px;">
+        <div style="display: flex; align-items: flex-start; gap: 16px;">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 139, 54, 0.3);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #1A1A1A;">{{Q5}}</h4>
+            <p style="font-size: 14px; line-height: 1.7; color: #666666; margin: 0;">{{A5}}</p>
           </div>
         </div>
       </div>
@@ -532,103 +495,98 @@ export const TEMPLATE_BLOCKS: TemplateBlock[] = [
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 9: CTA BANNER - Призыв к действию
+  // TEMPLATE 9: CTA BANNER
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "cta-banner",
     name: "CTA Баннер",
-    description: "Призыв к действию с градиентным фоном и кнопкой",
-    useCase: "Призыв оставить заявку, финальный блок, акция",
+    description: "Призыв к действию с градиентным фоном",
+    useCase: "Призыв оставить заявку, финальный блок",
     placeholders: ["{{TITLE}}", "{{DESCRIPTION}}", "{{CTA_TEXT}}", "{{SECONDARY_TEXT}}"],
-    html: `<div class="relative p-14 rounded-3xl gradient-dark overflow-hidden">
-  <div class="absolute inset-0 gradient-mesh opacity-70"></div>
-  <div class="absolute inset-0 grid-pattern opacity-10"></div>
-  <div class="absolute top-10 right-24 w-20 h-20 blob blob-animate gradient-primary opacity-30"></div>
-  <div class="absolute bottom-10 left-16 w-16 h-16 blob blob-animate gradient-secondary opacity-20" style="animation-delay: -2s;"></div>
+    html: `<div style="position: relative; padding: 64px 48px; border-radius: 24px; background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); overflow: hidden;">
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 30%, rgba(255, 139, 54, 0.2) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(45, 140, 255, 0.15) 0%, transparent 50%);"></div>
   
-  <div class="relative z-10 text-center max-w-2xl mx-auto">
-    <h2 class="text-4xl font-extrabold mb-5 leading-tight animate-slide-up" style="color: #FFFFFF;">{{TITLE}}</h2>
-    <p class="text-lg mb-10 leading-relaxed animate-slide-up" style="color: rgba(255, 255, 255, 0.75); animation-delay: 0.1s;">{{DESCRIPTION}}</p>
+  <div style="position: relative; z-index: 10; text-align: center; max-width: 600px; margin: 0 auto;">
+    <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; color: #FFFFFF;">{{TITLE}}</h2>
+    <p style="font-size: 18px; margin-bottom: 36px; line-height: 1.7; color: rgba(255, 255, 255, 0.75);">{{DESCRIPTION}}</p>
     
-    <div class="flex flex-col items-center gap-4">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
       <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-         class="inline-flex items-center gap-3 px-10 py-5 rounded-xl font-bold gradient-primary glow-primary hover-lift animate-slide-up" 
-         style="color: #FFFFFF; animation-delay: 0.2s;">
+         style="display: inline-flex; align-items: center; gap: 12px; padding: 20px 40px; border-radius: 16px; font-weight: 700; font-size: 16px; background: linear-gradient(135deg, #FF8B36 0%, #FF6B10 100%); color: #FFFFFF; text-decoration: none; box-shadow: 0 0 40px rgba(255, 139, 54, 0.4); transition: transform 0.3s;">
         {{CTA_TEXT}}
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <span class="text-sm animate-slide-up" style="color: rgba(255, 255, 255, 0.5); animation-delay: 0.3s;">{{SECONDARY_TEXT}}</span>
+      <span style="font-size: 14px; color: rgba(255, 255, 255, 0.5);">{{SECONDARY_TEXT}}</span>
     </div>
   </div>
 </div>`
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // TEMPLATE 10: FEATURE SPOTLIGHT - Выделенная функция
+  // TEMPLATE 10: FEATURE SPOTLIGHT
   // ═══════════════════════════════════════════════════════════════════════════
   {
     id: "feature-spotlight",
     name: "Spotlight функции",
-    description: "Большой блок с изображением и подробным описанием одной функции",
-    useCase: "Детальное описание функции, кейс, история успеха",
+    description: "Большой блок с описанием одной функции",
+    useCase: "Детальное описание функции, кейс",
     placeholders: ["{{BADGE}}", "{{TITLE}}", "{{DESCRIPTION}}", "{{IMAGE}}", "{{FEATURE_1}}", "{{FEATURE_2}}", "{{FEATURE_3}}", "{{FEATURE_4}}"],
-    html: `<div class="relative p-10 rounded-3xl glass overflow-hidden">
-  <div class="absolute inset-0 gradient-mesh opacity-20"></div>
-  <div class="absolute top-0 right-0 w-1/2 h-full" style="background: linear-gradient(135deg, rgba(255, 139, 54, 0.04) 0%, rgba(45, 140, 255, 0.04) 100%);"></div>
+    html: `<div style="position: relative; padding: 48px; border-radius: 24px; background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06);">
+  <div style="position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: linear-gradient(135deg, rgba(255, 139, 54, 0.04) 0%, rgba(45, 140, 255, 0.04) 100%); border-radius: 0 24px 24px 0;"></div>
   
-  <div class="relative z-10 grid grid-cols-2 gap-14 items-center">
+  <div style="position: relative; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
     
-    <div class="animate-slide-up">
-      <div class="inline-flex px-4 py-1.5 mb-5 rounded-full glass-primary">
-        <span class="text-xs font-bold uppercase tracking-wider" style="color: #FF8B36;">{{BADGE}}</span>
+    <div>
+      <div style="display: inline-flex; padding: 10px 20px; margin-bottom: 20px; border-radius: 999px; background: rgba(255, 139, 54, 0.1); border: 1px solid rgba(255, 139, 54, 0.2);">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #FF8B36;">{{BADGE}}</span>
       </div>
       
-      <h2 class="text-3xl font-extrabold mb-5 leading-tight" style="color: #1A1A1A;">{{TITLE}}</h2>
+      <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; color: #1A1A1A;">{{TITLE}}</h2>
       
-      <p class="text-base mb-8 leading-relaxed" style="color: #666666;">{{DESCRIPTION}}</p>
+      <p style="font-size: 16px; margin-bottom: 32px; line-height: 1.7; color: #666666;">{{DESCRIPTION}}</p>
       
-      <div class="grid grid-cols-2 gap-4">
-        <div class="flex items-center gap-3 p-3 rounded-xl hover-elevate" style="background: rgba(255, 139, 54, 0.05);">
-          <div class="w-6 h-6 rounded-md gradient-primary flex items-center justify-center flex-shrink-0">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 139, 54, 0.05);">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <span class="text-sm font-medium" style="color: #1A1A1A;">{{FEATURE_1}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">{{FEATURE_1}}</span>
         </div>
         
-        <div class="flex items-center gap-3 p-3 rounded-xl hover-elevate" style="background: rgba(45, 140, 255, 0.05);">
-          <div class="w-6 h-6 rounded-md gradient-secondary flex items-center justify-center flex-shrink-0">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(45, 140, 255, 0.05);">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <span class="text-sm font-medium" style="color: #1A1A1A;">{{FEATURE_2}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">{{FEATURE_2}}</span>
         </div>
         
-        <div class="flex items-center gap-3 p-3 rounded-xl hover-elevate" style="background: rgba(255, 139, 54, 0.05);">
-          <div class="w-6 h-6 rounded-md gradient-primary flex items-center justify-center flex-shrink-0">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 139, 54, 0.05);">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #FF8B36, #FF6B10); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <span class="text-sm font-medium" style="color: #1A1A1A;">{{FEATURE_3}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">{{FEATURE_3}}</span>
         </div>
         
-        <div class="flex items-center gap-3 p-3 rounded-xl hover-elevate" style="background: rgba(45, 140, 255, 0.05);">
-          <div class="w-6 h-6 rounded-md gradient-secondary flex items-center justify-center flex-shrink-0">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(45, 140, 255, 0.05);">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2D8CFF, #1A6FD9); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <span class="text-sm font-medium" style="color: #1A1A1A;">{{FEATURE_4}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">{{FEATURE_4}}</span>
         </div>
       </div>
       
-      <div class="mt-8">
+      <div style="margin-top: 32px;">
         <a href="https://ai-recruiter.ru/" target="_blank" rel="noopener noreferrer" 
-           class="inline-flex items-center gap-2 font-semibold transition-all" style="color: #FF8B36;">
+           style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: #FF8B36; text-decoration: none;">
           Узнать подробнее
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
     </div>
     
-    <div class="relative animate-slide-up" style="animation-delay: 0.2s;">
-      <div class="absolute -inset-5 rounded-3xl gradient-radial-glow opacity-50"></div>
-      <img src="{{IMAGE}}" alt="Feature" class="relative w-full rounded-2xl shadow-floating" style="border: 1px solid rgba(0, 0, 0, 0.08);" />
+    <div style="position: relative;">
+      <div style="position: absolute; inset: -20px; border-radius: 24px; background: radial-gradient(ellipse at center, rgba(255, 139, 54, 0.15) 0%, transparent 60%);"></div>
+      <img src="{{IMAGE}}" alt="Feature" style="position: relative; width: 100%; border-radius: 20px; box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.2); border: 1px solid rgba(0, 0, 0, 0.08);" />
     </div>
   </div>
 </div>`
