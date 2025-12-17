@@ -54,12 +54,13 @@ function applyTemplate(templateId: string, values: Record<string, string>): stri
 function renderTemplates(response: AITemplateResponse): string {
   const htmlParts: string[] = [];
   
-  for (const selection of response.templates) {
+  response.templates.forEach((selection, index) => {
     const rendered = applyTemplate(selection.id, selection.values);
     if (rendered) {
-      htmlParts.push(rendered);
+      const wrappedBlock = `<div class="block-animate" style="animation-delay: ${index * 0.1}s;" data-block-index="${index}">${rendered}</div>`;
+      htmlParts.push(wrappedBlock);
     }
-  }
+  });
   
   if (htmlParts.length === 0) {
     return "";
@@ -737,7 +738,9 @@ export async function registerRoutes(
               
               if (renderedHtml) {
                 emittedTemplateHashes.add(hash);
-                allRenderedBlocks.push(renderedHtml);
+                const blockIndex = allRenderedBlocks.length;
+                const wrappedBlock = `<div class="block-animate" style="animation-delay: ${blockIndex * 0.1}s;" data-block-index="${blockIndex}">${renderedHtml}</div>`;
+                allRenderedBlocks.push(wrappedBlock);
                 
                 const wrapperHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;
                 
