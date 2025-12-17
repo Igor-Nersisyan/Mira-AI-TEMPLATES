@@ -57,7 +57,7 @@ function renderTemplates(response: AITemplateResponse): string {
   response.templates.forEach((selection, index) => {
     const rendered = applyTemplate(selection.id, selection.values);
     if (rendered) {
-      const wrappedBlock = `<div class="block-animate" style="animation-delay: ${index * 0.1}s;" data-block-index="${index}">${rendered}</div>`;
+      const wrappedBlock = `<div data-block-index="${index}">${rendered}</div>`;
       htmlParts.push(wrappedBlock);
     }
   });
@@ -739,7 +739,7 @@ export async function registerRoutes(
               if (renderedHtml) {
                 emittedTemplateHashes.add(hash);
                 const blockIndex = allRenderedBlocks.length;
-                const wrappedBlock = `<div class="block-animate" style="animation-delay: ${blockIndex * 0.1}s;" data-block-index="${blockIndex}">${renderedHtml}</div>`;
+                const wrappedBlock = `<div data-block-index="${blockIndex}">${renderedHtml}</div>`;
                 allRenderedBlocks.push(wrappedBlock);
                 
                 const wrapperHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;

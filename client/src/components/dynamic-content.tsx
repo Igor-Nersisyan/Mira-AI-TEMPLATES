@@ -318,6 +318,7 @@ export function DynamicContent({
   const contentRef = externalRef || internalRef;
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const lastHtmlRef = useRef<string>("");
+  const animatedBlocksRef = useRef<Set<string>>(new Set());
   
   const hasFinalHtml = html && html.trim().length > 0;
   const showDefault = !hasFinalHtml && !isStreaming && !streamingHtml;
@@ -338,6 +339,25 @@ export function DynamicContent({
             return false;
           }
           return true;
+        },
+        onNodeAdded: (node) => {
+          if (node instanceof HTMLElement && node.dataset.blockIndex) {
+            const blockId = node.dataset.blockIndex;
+            if (!animatedBlocksRef.current.has(blockId)) {
+              node.style.opacity = '0';
+              node.style.transform = 'translateY(30px)';
+              
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  node.style.transition = 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+                  node.style.opacity = '1';
+                  node.style.transform = 'translateY(0)';
+                  animatedBlocksRef.current.add(blockId);
+                });
+              });
+            }
+          }
+          return node;
         }
       });
       
