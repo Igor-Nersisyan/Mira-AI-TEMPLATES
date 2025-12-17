@@ -184,10 +184,7 @@ export function VoiceRecorder({ onTranscription, disabled }: VoiceRecorderProps)
       variant={isRecording ? "destructive" : "outline"}
       onClick={handleRecordClick}
       disabled={disabled || isTranscribing}
-      className={cn(
-        "flex-shrink-0 transition-all",
-        isRecording && "animate-pulse"
-      )}
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 border [border-color:var(--button-outline)] shadow-xs active:shadow-none h-9 w-9 flex-shrink-0 transition-all text-[#ffffff]"
       data-testid="button-voice-record"
     >
       {isRecording ? (
