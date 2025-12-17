@@ -217,8 +217,8 @@ export default function Home() {
     <div className="relative flex flex-col lg:flex-row h-screen overflow-hidden">
       <ChatBackground />
       
-      <div className="relative w-full lg:w-[30%] lg:min-w-[360px] lg:max-w-[480px] h-[50vh] lg:h-full flex-shrink-0">
-        <div className="absolute inset-0 border-r border-border/30 bg-white/60 dark:bg-black/40 backdrop-blur-xl" />
+      <div className="relative w-full lg:w-[30%] lg:min-w-[360px] lg:max-w-[480px] h-[50vh] lg:h-full flex-shrink-0 z-10">
+        <div className="absolute inset-0 border-r border-border/20 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md" />
         <ChatPanel
           messages={messages}
           onSendMessage={handleSendMessage}
@@ -229,19 +229,14 @@ export default function Home() {
         />
       </div>
       
-      <div className="relative flex-1 overflow-y-auto">
-        <div className="relative z-10">
-          <div className="absolute inset-0 bg-white/40 dark:bg-black/30 backdrop-blur-sm pointer-events-none" style={{ minHeight: '100%', height: 'auto' }} />
-          <div className="relative z-20">
-            <DynamicContent 
-              html={dynamicHtml} 
-              streamingHtml={streamingHtml}
-              isStreaming={isHtmlStreaming}
-            >
-              <HeroBlock />
-            </DynamicContent>
-          </div>
-        </div>
+      <div className="relative flex-1 overflow-y-auto z-10">
+        <DynamicContent 
+          html={dynamicHtml} 
+          streamingHtml={streamingHtml}
+          isStreaming={isHtmlStreaming}
+        >
+          <HeroBlock />
+        </DynamicContent>
       </div>
     </div>
   );
