@@ -44,5 +44,6 @@ export type StreamEvent =
   | { type: "chat_end"; fullMessage: string }
   | { type: "html_start" }
   | { type: "html_chunk"; content: string }
+  | { type: "html_block"; html: string }
   | { type: "html_end"; fullHtml: string }
   | { type: "error"; message: string };

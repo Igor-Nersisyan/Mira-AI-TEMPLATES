@@ -115,7 +115,10 @@ export default function Home() {
             try {
               const event: StreamEvent = JSON.parse(line.slice(6));
               
-              if (event.type === "html_chunk") {
+              if (event.type === "html_block") {
+                setStreamingHtml(event.html);
+                fullHtml = event.html;
+              } else if (event.type === "html_chunk") {
                 fullHtml += event.content;
                 setStreamingHtml(fullHtml);
               } else if (event.type === "html_end") {

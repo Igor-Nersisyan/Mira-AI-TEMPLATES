@@ -656,10 +656,89 @@ export async function registerRoutes(
       res.write(`data: ${JSON.stringify({ type: "html_start" })}\n\n`);
 
       let rawResponse = "";
+      const emittedTemplateHashes: Set<string> = new Set();
+      const allRenderedBlocks: string[] = [];
+      
+      const extractCompleteJsonObjects = (text: string): string[] => {
+        const cleaned = text.replace(/```json\s*/g, "").replace(/```\s*/g, "").trim();
+        const objects: string[] = [];
+        let i = 0;
+        
+        while (i < cleaned.length) {
+          if (cleaned[i] === '{') {
+            let braceCount = 1;
+            let start = i;
+            let j = i + 1;
+            let inString = false;
+            let escape = false;
+            
+            while (j < cleaned.length && braceCount > 0) {
+              const char = cleaned[j];
+              
+              if (escape) {
+                escape = false;
+              } else if (char === '\\' && inString) {
+                escape = true;
+              } else if (char === '"' && !escape) {
+                inString = !inString;
+              } else if (!inString) {
+                if (char === '{') braceCount++;
+                else if (char === '}') braceCount--;
+              }
+              j++;
+            }
+            
+            if (braceCount === 0) {
+              const jsonStr = cleaned.slice(start, j);
+              if (jsonStr.includes('"id"') && jsonStr.includes('"values"')) {
+                objects.push(jsonStr);
+              }
+            }
+            i = j;
+          } else {
+            i++;
+          }
+        }
+        
+        return objects;
+      };
+      
+      const tryExtractAndEmitTemplates = (): void => {
+        try {
+          const jsonObjects = extractCompleteJsonObjects(rawResponse);
+          
+          for (const jsonStr of jsonObjects) {
+            const hash = jsonStr.length.toString() + '-' + jsonStr.slice(0, 50);
+            if (emittedTemplateHashes.has(hash)) continue;
+            
+            try {
+              const templateObj = JSON.parse(jsonStr) as TemplateSelection;
+              if (!templateObj.id || !templateObj.values) continue;
+              
+              const renderedHtml = applyTemplate(templateObj.id, templateObj.values);
+              
+              if (renderedHtml) {
+                emittedTemplateHashes.add(hash);
+                allRenderedBlocks.push(renderedHtml);
+                
+                const wrapperHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;
+                
+                res.write(`data: ${JSON.stringify({ type: "html_block", html: wrapperHtml })}\n\n`);
+                console.log(`[${new Date().toISOString()}] Emitted template block: ${templateObj.id}`);
+              }
+            } catch {
+              // Template JSON incomplete or invalid, skip
+            }
+          }
+        } catch {
+          // Parsing error, wait for more data
+        }
+      };
 
       for await (const chunk of streamOpenRouterHtmlWithRetry(conversationContext, lastUserMessage, currentHtml || null)) {
         rawResponse += chunk;
-        res.write(`data: ${JSON.stringify({ type: "html_chunk", content: "." })}\n\n`);
+        
+        tryExtractAndEmitTemplates();
       }
 
       console.log(`[${new Date().toISOString()}] Raw AI response for templates:`, rawResponse.slice(0, 500));
@@ -669,7 +748,10 @@ export async function registerRoutes(
       
       if (templateResponse && templateResponse.templates.length > 0) {
         finalHtml = renderTemplates(templateResponse);
-        console.log(`[${new Date().toISOString()}] Rendered ${templateResponse.templates.length} template(s)`);
+        console.log(`[${new Date().toISOString()}] Rendered ${templateResponse.templates.length} template(s) final`);
+      } else if (allRenderedBlocks.length > 0) {
+        finalHtml = `<div style="display: flex; flex-direction: column; gap: 32px;">${allRenderedBlocks.join("")}</div>`;
+        console.log(`[${new Date().toISOString()}] Using progressively rendered blocks`);
       } else if (rawResponse.trim().startsWith("<")) {
         finalHtml = rawResponse.trim();
         console.log(`[${new Date().toISOString()}] Fallback: using raw HTML response`);

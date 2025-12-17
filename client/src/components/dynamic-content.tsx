@@ -376,7 +376,7 @@ export function DynamicContent({
             children
           ) : (
             <div
-              ref={contentRef}
+              ref={contentRef as React.RefObject<HTMLDivElement>}
               className="dynamic-html-content max-w-none"
               style={{ 
                 contain: 'layout style',
