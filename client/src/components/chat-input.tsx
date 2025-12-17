@@ -61,7 +61,7 @@ export function ChatInput({ onSend, disabled, placeholder }: ChatInputProps) {
         variant={value.trim() ? "default" : "ghost"}
         onClick={handleSubmit}
         disabled={disabled || !value.trim()}
-        className="flex-shrink-0"
+        className="flex-shrink-0 text-[#ffffff]"
         data-testid="button-send-message"
       >
         <Send className="w-4 h-4" />
