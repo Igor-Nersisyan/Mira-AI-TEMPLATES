@@ -322,6 +322,14 @@ export function DynamicContent({
   
   const hasFinalHtml = html && html.trim().length > 0;
   const showDefault = !hasFinalHtml && !isStreaming && !streamingHtml;
+  const prevStreamingRef = useRef(false);
+  
+  useEffect(() => {
+    if (isStreaming && !prevStreamingRef.current) {
+      animatedBlocksRef.current.clear();
+    }
+    prevStreamingRef.current = isStreaming;
+  }, [isStreaming]);
   
   useEffect(() => {
     if (!contentRef.current) return;
