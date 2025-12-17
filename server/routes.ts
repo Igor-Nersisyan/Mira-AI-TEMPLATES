@@ -664,15 +664,26 @@ export async function registerRoutes(
       const emittedTemplateHashes: Set<string> = new Set();
       const allRenderedBlocks: string[] = [];
       
-      const extractCompleteJsonObjects = (text: string): string[] => {
+      const extractTemplateObjects = (text: string): string[] => {
         const cleaned = text.replace(/```json\s*/g, "").replace(/```\s*/g, "").trim();
         const objects: string[] = [];
-        let i = 0;
+        
+        const templatesMatch = cleaned.match(/"templates"\s*:\s*\[/);
+        if (!templatesMatch) return objects;
+        
+        const arrayStart = cleaned.indexOf('[', templatesMatch.index!);
+        if (arrayStart === -1) return objects;
+        
+        let i = arrayStart + 1;
         
         while (i < cleaned.length) {
+          while (i < cleaned.length && /\s|,/.test(cleaned[i])) i++;
+          
+          if (cleaned[i] === ']') break;
+          
           if (cleaned[i] === '{') {
             let braceCount = 1;
-            let start = i;
+            const start = i;
             let j = i + 1;
             let inString = false;
             let escape = false;
@@ -698,8 +709,10 @@ export async function registerRoutes(
               if (jsonStr.includes('"id"') && jsonStr.includes('"values"')) {
                 objects.push(jsonStr);
               }
+              i = j;
+            } else {
+              break;
             }
-            i = j;
           } else {
             i++;
           }
@@ -710,7 +723,7 @@ export async function registerRoutes(
       
       const tryExtractAndEmitTemplates = (): void => {
         try {
-          const jsonObjects = extractCompleteJsonObjects(rawResponse);
+          const jsonObjects = extractTemplateObjects(rawResponse);
           
           for (const jsonStr of jsonObjects) {
             const hash = jsonStr.length.toString() + '-' + jsonStr.slice(0, 50);
